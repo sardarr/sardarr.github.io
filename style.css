@@ -2,7 +2,7 @@
 :root{color-scheme:light;--ink:#1a1a1a;--red:#ab1727;--link:#1a4b8c;--grey:#666}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);font:20px/1.5 "Libertinus Serif","Linux Libertine",Georgia,serif;overflow-x:clip}
-h1,h2,h3,p,ol,dl,figure{margin:0}h1,h2,h3,b,dt{font-weight:600}
+h1,h2,h3,p,ol,ul,dl,figure{margin:0}h1,h2,h3,b,dt{font-weight:600}
 a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.14em}a:hover{color:var(--red)}
 :focus-visible{outline:2px solid var(--link);outline-offset:3px}
 header,main,footer,.hero{width:min(1080px,100% - 48px);margin-inline:auto}
@@ -18,12 +18,12 @@ section{margin-top:52px}h1.page+section,.top+section{margin-top:24px}
 .hero{position:relative;display:flex;align-items:center;min-height:min(640px,100vh - 90px)}
 .me{position:relative;width:440px}.face{display:block;width:210px;height:auto;margin-bottom:24px}
 .post{margin-top:20px;line-height:1.35}.post img{display:block;width:290px;height:auto;margin-bottom:7px}.post b{display:block;font-size:26px;line-height:1.2}
-.sky{position:absolute;inset:0 -40px 0 440px}#globe{display:block;width:100%;height:calc(100% - 30px);cursor:crosshair;touch-action:pan-y}
+.sky{position:absolute;inset:0 0 0 440px}#globe{display:block;width:100%;height:calc(100% - 30px);cursor:crosshair;touch-action:pan-y}
 .sky figcaption{text-align:center;font-style:italic}
 
 figcaption{font-size:17px;line-height:1.42;color:#444}
 .body>figure{max-width:900px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px 34px;align-items:center;margin-top:24px}
-.body svg{display:block;width:100%}#racef,#opef{height:clamp(320px,32vw,390px)}.body>figure:has(#grid){max-width:790px}
+.body svg{display:block;width:100%}#racef,#opef{height:clamp(320px,32vw,390px)}
 svg text{font:15px "Libertinus Serif",Georgia,serif;fill:var(--ink)}
 .eq{font:23px "Libertinus Math","Libertinus Serif",serif;margin:12px 0 0 1.6em;white-space:nowrap;overflow-x:auto;padding-block:6px}
 .eq .big{font-size:1.5em;line-height:1;vertical-align:-.16em}
@@ -33,7 +33,7 @@ button:hover{background:#e6e6e6}button:disabled{color:#999;border-color:#ccc;cur
 label{display:flex;justify-content:space-between;gap:10px;margin-top:12px}output{font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;height:30px;margin:0;accent-color:var(--link);cursor:pointer}
 
-.weeks{columns:2;column-gap:40px;margin:16px 0 0;padding-left:1.7em}.weeks li{break-inside:avoid;padding-bottom:4px;line-height:1.35}
+.weeks{columns:2;column-gap:40px;margin:16px 0 0;padding-left:1.1em}.weeks li{break-inside:avoid;padding-bottom:4px;line-height:1.35}
 .rows{display:grid;grid-template-columns:200px minmax(0,1fr);gap:9px 24px;margin:18px 0 0}.body>.rows{max-width:860px}.rows dt,.rows dd{margin:0;line-height:1.4}
 .body p.after{margin-top:22px}
 
@@ -58,7 +58,7 @@ pre{margin:0;overflow-x:auto;font:14px/1.55 Menlo,Consolas,"DejaVu Sans Mono",mo
 #facts{display:grid;grid-template-columns:auto 1fr;gap:2px 20px}#facts dt{font-weight:400}#facts dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
 .note{font-size:17px;color:var(--grey)}
 footer{margin-top:64px;padding-bottom:40px;font-size:17px;color:var(--grey)}
-@media(max-width:860px){
+@media(max-width:960px){
  .hero{display:block;min-height:0;margin-top:14px}.me{width:auto}.sky{position:static;margin-top:20px}#globe{height:auto;aspect-ratio:1;max-width:560px;margin:0 auto}
  .body>figure,#panel{grid-template-columns:minmax(0,1fr)}.src{grid-column:1;grid-row:auto}.top{display:flex;justify-content:space-between;align-items:end}.top img{position:static;width:150px}
 }

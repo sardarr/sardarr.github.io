@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,600;1,400&family=Libertinus+Math&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=a7ff6d7a">
+<link rel="stylesheet" href="style.css?v=ccfecde7">
 </head>
 <body>
 <header>
@@ -48,14 +48,13 @@
     <h3 id="cmu">Machine Learning and AI, Carnegie Mellon University</h3>
     <p>I teach applied, modern machine learning. The course starts with decision trees and nearest neighbors, works through linear models, probability and gradient-based learning, and builds a transformer from scratch. It ends with language models and agents.</p>
     <p>What I enjoy most is closing the gap between the textbook and the real world: why a method was designed that way, how to tell whether it is working, and what changes when it meets messy data and real users.</p>
-    <ol class="weeks">
+    <ul class="weeks">
       <li>Machine learning fundamentals and decision trees</li>
       <li>K-nearest neighbors</li>
       <li>Linear models</li>
       <li>MLE, MAP and naïve Bayes</li>
       <li>Perceptron and logistic regression</li>
       <li>Autodiff, PyTorch and autograd</li>
-      <li>Midterm exam</li>
       <li>Deep neural networks</li>
       <li>Transformers</li>
       <li>Language modeling</li>
@@ -63,24 +62,11 @@
       <li>Ensemble methods and mixture of experts</li>
       <li>Pretraining, fine-tuning and in-context learning</li>
       <li>Agentic AI</li>
-    </ol>
-    <dl class="rows">
-      <dt>What you need</dt><dd>Comfortable Python, linear algebra, basic calculus and intro probability. No earlier machine learning course.</dd>
-      <dt>How it runs</dt><dd>Learn-by-doing material each week, then one live session to review it, go deeper and work through the notebooks together.</dd>
-      <dt>Grading</dt><dd>Notebooks and four homeworks 35%, two projects 35%, midterm 25%, participation 5%</dd>
-    </dl>
-    <figure>
-      <svg id="grid" viewBox="0 0 640 482" role="img" aria-label="Four by three gridworld with state values and best actions"></svg>
-      <figcaption>The gridworld from my reinforcement learning lecture. The goal pays +10, the pit −10 and every other move −1, with <i>γ</i> = 0.9. Numbers are <i>V</i>(<i>s</i>) after <span id="sweeps"></span>, and arrows are the greedy action. With slip, the agent sometimes slides sideways. Raise it and watch the route near the pit change.
-        <div class="ctl"><button id="sweep">One sweep</button> <button id="solve">Run to convergence</button> <button id="zero">Reset to zero</button></div>
-        <label for="slip">Slip probability <output id="slipo"></output></label><input type="range" id="slip" min="0" max="80" step="5" value="20">
-      </figcaption>
-    </figure>
+    </ul>
   </div>
 </section>
 </main>
-<footer>The figures use synthetic data and are computed in your browser. Opinions here are mine, not my employers’.</footer>
-<script src="app.js?v=c8ce43af"></script>
+<footer>Opinions here are mine, not my employers’.</footer>
 <script src="globe.js?v=34a9fcb8"></script>
 </body>
 </html>

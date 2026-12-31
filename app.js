@@ -11,38 +11,6 @@ const sum = a => a.reduce((x, y) => x + y, 0);
 const onSize = (el, f) => new ResizeObserver(f).observe(el);
 const DASH = ['', '9 5', '2 4', ''], INK = ['#ab1727', '#111', '#111', '#999'];
 
-// Gridworld: value iteration
-if ($('grid')) {
-  const R = 3, C = 4, G = .9, D = [[-1, 0], [0, 1], [1, 0], [0, -1]], wall = '1,1', end = { '0,3': 10, '1,3': -10 };
-  let V, k;
-  const key = (r, c) => `${r},${c}`;
-  const move = (r, c, a) => { const y = r + D[a][0], x = c + D[a][1]; return y < 0 || y >= R || x < 0 || x >= C || key(y, x) === wall ? key(r, c) : key(y, x); };
-  const value = s => s in end ? end[s] : -1 + G * V[s];
-  const q = (r, c, a) => { const p = $('slip').value / 100; return (1 - p) * value(move(r, c, a)) + p / 2 * (value(move(r, c, (a + 1) % 4)) + value(move(r, c, (a + 3) % 4))); };
-  const cells = []; for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) if (key(r, c) !== wall && !(key(r, c) in end)) cells.push([r, c]);
-  const sweep = () => { const n = {}; let d = 0; for (const [r, c] of cells) { const s = key(r, c); n[s] = Math.max(...D.map((_, a) => q(r, c, a))); d = Math.max(d, Math.abs(n[s] - V[s])); } V = n; k++; return d; };
-  const zero = () => { V = Object.fromEntries(cells.map(([r, c]) => [key(r, c), 0])); k = 0; };
-  const solve = () => { while (sweep() > 1e-4 && k < 500); };
-  const draw = () => {
-    let o = '';
-    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
-      const s = key(r, c), x = 1 + c * 159.5, y = 1 + r * 160, m = x + 79.75, w = s === wall;
-      o += `<rect x="${x}" y="${y}" width="159.5" height="160" fill="${w ? '#111' : '#fff'}" stroke="#111"/>`;
-      if (s in end) { o += `<text x="${m}" y="${y + 92}" text-anchor="middle" style="font-size:38px;fill:${end[s] > 0 ? '#111' : '#ab1727'}">${end[s] > 0 ? '+10' : '−10'}</text>`; continue; }
-      if (w) continue;
-      if (k) { const a = argmax(D.map((_, i) => q(r, c, i))); o += `<path d="M0 17V-17M-8 -8L0 -17L8 -8" transform="translate(${m} ${y + 52}) rotate(${a * 90})" fill="none" stroke="#111" stroke-width="2.4"/>`; }
-      o += `<text x="${m}" y="${y + 122}" text-anchor="middle" style="font-size:29px">${V[s].toFixed(2).replace('-', '−')}</text>`;
-      if (s === '2,0') o += `<text x="${x + 9}" y="${y + 150}" style="font-size:18px">start</text>`;
-    }
-    $('grid').innerHTML = o; $('sweeps').textContent = `${k} sweep${k === 1 ? '' : 's'}`; $('slipo').textContent = ($('slip').value / 100).toFixed(2);
-  };
-  $('sweep').onclick = () => { sweep(); draw(); };
-  $('solve').onclick = () => { solve(); draw(); };
-  $('zero').onclick = () => { zero(); draw(); };
-  $('slip').oninput = () => { zero(); solve(); draw(); };
-  zero(); solve(); draw();
-}
-
 // Regret race
 if ($('racef')) {
   const T = 1000, RUNS = 60, K = 5, names = ['Thompson', 'UCB1', 'ε-greedy', 'Random'];
