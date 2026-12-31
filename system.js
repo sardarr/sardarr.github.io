@@ -137,7 +137,7 @@ const stages = [
     view: v => {
       const n = size(v), log = logs.slice(0, n), e = evaluate(log), base = .284, t = time(() => evaluate(log)), y = k => Y(Math.min(1, Math.max(0, (k - .2) / .2)));
       const f = Array.from({ length: 41 }, (_, i) => ({ x: X(i / 40), ...evaluate(logs.slice(0, size(i * 2.5))) })), ok = e.mean - e.error > base;
-      return { t, out: num(n), svg: axes('logged requests, log scale', 'play rate', '100', '20,000', '.2', '.4') + `<path d="M${f.map(k => k.x + ' ' + y(k.mean + k.error)).join('L')}L${f.slice().reverse().map(k => k.x + ' ' + y(k.mean - k.error)).join('L')}Z" fill="#033c5a" fill-opacity=".16"/>` + line(f.map(k => [k.x, y(k.mean)]), '#033c5a') + `<path d="M${L} ${y(base)}H${W - 14}" stroke="#111" stroke-dasharray="5 4"/>` + text(W - 14, y(base) + 18, 'current policy', 'end') + mark(X(v / 100), y(e.mean)),
+      return { t, out: num(n), svg: axes('logged requests, log scale', 'play rate', '100', '20,000', '.2', '.4') + `<path d="M${f.map(k => k.x + ' ' + y(k.mean + k.error)).join('L')}L${f.slice().reverse().map(k => k.x + ' ' + y(k.mean - k.error)).join('L')}Z" fill="#1a4b8c" fill-opacity=".16"/>` + line(f.map(k => [k.x, y(k.mean)]), '#1a4b8c') + `<path d="M${L} ${y(base)}H${W - 14}" stroke="#111" stroke-dasharray="5 4"/>` + text(W - 14, y(base) + 18, 'current policy', 'end') + mark(X(v / 100), y(e.mean)),
         rows: [['New policy', pct(e.mean) + ' ± ' + (100 * e.error).toFixed(1)], ['Current policy', pct(base)], ['Decision', ok ? 'Ship it' : 'Keep logging'], ['Time to evaluate', us(t)]] };
     } }
 ];

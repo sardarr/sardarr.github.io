@@ -12,8 +12,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M1 26C10 26 11 5 16 5s6 21 15 21' fill='none' stroke='%23111' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=06334a61">
+<link href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,600;1,400&family=Libertinus+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=a7ff6d7a">
 </head>
 <body>
 <header>
@@ -25,8 +25,8 @@
   <div class="me">
     <img class="face" src="img/sardar.jpg" width="800" height="1000" alt="Portrait of Sardar Hamidian">
     <h1>Sardar Hamidian</h1>
-    <a class="post" href="#cmu"><img src="img/cmu.svg" width="179" height="16" alt="Carnegie Mellon University"><span>Adjunct Professor, teaching Machine Learning and AI</span></a>
-    <a class="post" href="experience.html"><b>Comcast</b><span>Senior Principal, AI and ML Engineering</span></a>
+    <p class="post"><img src="img/cmu.svg" width="179" height="16" alt="Carnegie Mellon University">Adjunct Professor, teaching Machine Learning and AI</p>
+    <p class="post"><b>Comcast</b>Senior Principal, AI and ML Engineering</p>
   </div>
   <figure class="sky">
     <canvas id="globe" role="img" aria-label="A turning globe of 20,000 points. Lines join the pointer to its 250 nearest points."></canvas>
@@ -35,29 +35,17 @@
 </div>
 
 <main>
-<section class="full" id="system">
-  <h2>From algorithm to production</h2>
-  <p class="lead">My work takes search, recommendation and conversational AI from algorithm to production. Here is a small recommender running in your browser. Pick a stage to see the algorithm, its code, and what it costs.</p>
-  <div id="stages" role="tablist" aria-label="Stages">
-    <button role="tab" id="s0">Retrieve <small></small></button>
-    <button role="tab" id="s1">Rank <small></small></button>
-    <button role="tab" id="s2">Explore <small></small></button>
-    <button role="tab" id="s3">Evaluate <small></small></button>
+<section id="work">
+  <h2>Algorithms and production</h2>
+  <div class="body">
+    <p>At Comcast I work on search, recommendation and voice for TV and streaming, from the algorithm through to production. Some of that work is published: <a href="https://dl.acm.org/doi/10.1145/3477495.3536334">ranking for instant search</a>, <a href="https://aclanthology.org/2024.lrec-main.766/">recommending to new users</a>, <a href="https://doi.org/10.1145/3705328.3748142">balancing engagement and revenue</a>, and <a href="https://arxiv.org/abs/2505.02693">predicting hits before anyone has watched them</a>.</p>
+    <p>The <a href="research.html#system">research page</a> has a small recommender you can run, with its code. <a href="experience.html">Experience</a> has the full list of jobs and projects.</p>
   </div>
-  <div id="panel" role="tabpanel">
-    <div class="alg"><h3>Algorithm</h3><p id="say"></p><svg id="plot" viewBox="0 0 440 300" role="img" aria-label="Chart for the selected stage"></svg></div>
-    <div class="src"><h3>Code</h3><pre tabindex="0"><code id="code"></code></pre></div>
-    <div class="prod"><h3>Production</h3><dl id="facts"></dl><label for="knob"><span id="knobl"></span><output id="knobo" for="knob"></output></label><input type="range" id="knob"></div>
-  </div>
-  <p class="note">Titles and users are synthetic. Times are measured on your device.</p>
 </section>
-
 <section id="teaching">
   <h2>Teaching</h2>
   <div class="body">
-    <img class="logo" id="cmu" src="img/cmu.svg" width="179" height="16" alt="Carnegie Mellon University">
-    <h3>Machine Learning and AI</h3>
-    <p class="meta">Adjunct Professor, 2026 to present</p>
+    <h3 id="cmu">Machine Learning and AI, Carnegie Mellon University</h3>
     <p>I teach applied, modern machine learning. The course starts with decision trees and nearest neighbors, works through linear models, probability and gradient-based learning, and builds a transformer from scratch. It ends with language models and agents.</p>
     <p>What I enjoy most is closing the gap between the textbook and the real world: why a method was designed that way, how to tell whether it is working, and what changes when it meets messy data and real users.</p>
     <ol class="weeks">
@@ -90,17 +78,9 @@
     </figure>
   </div>
 </section>
-
-<section>
-  <h2>Elsewhere</h2>
-  <div class="body">
-    <p><a href="experience.html">Experience</a> covers my work and projects. <a href="research.html">Research</a> covers what I study, what I work with, and my papers.</p>
-  </div>
-</section>
 </main>
 <footer>The figures use synthetic data and are computed in your browser. Opinions here are mine, not my employers’.</footer>
 <script src="app.js?v=c8ce43af"></script>
 <script src="globe.js?v=34a9fcb8"></script>
-<script src="system.js?v=236b4058"></script>
 </body>
 </html>

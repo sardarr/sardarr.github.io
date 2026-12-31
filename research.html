@@ -12,8 +12,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M1 26C10 26 11 5 16 5s6 21 15 21' fill='none' stroke='%23111' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=06334a61">
+<link href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,600;1,400&family=Libertinus+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=a7ff6d7a">
 </head>
 <body>
 <header>
@@ -63,6 +63,25 @@
   </div>
 </section>
 
+<section id="system">
+  <h2>A small recommender</h2>
+  <div class="body">
+  <p class="lead">This one runs in your browser on 20,000 made-up titles. Pick a stage to see the algorithm, its code, and what it costs.</p>
+  <div id="stages" role="tablist" aria-label="Stages">
+    <button role="tab" id="s0">Retrieve <small></small></button>
+    <button role="tab" id="s1">Rank <small></small></button>
+    <button role="tab" id="s2">Explore <small></small></button>
+    <button role="tab" id="s3">Evaluate <small></small></button>
+  </div>
+  <div id="panel" role="tabpanel">
+    <div class="alg"><p id="say"></p><svg id="plot" viewBox="0 0 440 300" role="img" aria-label="Chart for the selected stage"></svg></div>
+    <div class="src"><pre tabindex="0"><code id="code"></code></pre></div>
+    <div class="prod"><dl id="facts"></dl><label for="knob"><span id="knobl"></span><output id="knobo" for="knob"></output></label><input type="range" id="knob"></div>
+  </div>
+  <p class="note">Times are measured on your device.</p>
+  </div>
+</section>
+
 <section id="skills">
   <h2>Skills</h2>
   <div class="body">
@@ -91,5 +110,6 @@
 </main>
 <footer>The figures use synthetic data and are computed in your browser. Opinions here are mine, not my employers’.</footer>
 <script src="app.js?v=c8ce43af"></script>
+<script src="system.js?v=9db05f47"></script>
 </body>
 </html>
