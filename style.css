@@ -33,7 +33,7 @@ button:hover{background:#e6e6e6}button:disabled{color:#999;border-color:#ccc;cur
 label{display:flex;justify-content:space-between;gap:10px;margin-top:12px}output{font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;height:30px;margin:0;accent-color:var(--link);cursor:pointer}
 
-.weeks{columns:2;column-gap:40px;margin:16px 0 0;padding-left:1.1em}.weeks li{break-inside:avoid;padding-bottom:4px;line-height:1.35}
+.weeks{columns:2;column-gap:40px;margin:8px 0 0;padding-left:1.1em}.weeks li{break-inside:avoid;padding-bottom:4px;line-height:1.35}
 .rows{display:grid;grid-template-columns:200px minmax(0,1fr);gap:9px 24px;margin:18px 0 0}.body>.rows{max-width:860px}.rows dt,.rows dd{margin:0;line-height:1.4}
 .body p.after{margin-top:22px}
 
