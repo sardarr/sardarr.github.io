@@ -3,7 +3,7 @@
 > Sardar Hamidian is an AI and machine learning researcher and engineer at Comcast and an Adjunct Professor at Carnegie Mellon University, working on language models, agentic AI, recommendation, search, NLP and computer vision.
 
 - Adjunct Professor at Carnegie Mellon University, teaching Machine Learning and AI
-- Works on AI and machine learning at Comcast (2017 to present): content discovery, search, recommendation, voice and natural language processing
+- Senior Principal, AI and ML Engineering at Comcast (at Comcast since 2017): content discovery, search, recommendation, voice and natural language processing
 - PhD in Computer Science, The George Washington University, 2019. Research on rumor detection and factuality on social media
 - Research areas: natural language processing, computer vision and medical imaging, chatbots and voice assistants, agentic AI, large language models, recommendation and personalization, search and ranking, trustworthy AI and evaluation, AI for health
 - Skills: Python, PyTorch, Hugging Face, PySpark, MLflow, AWS, Google Cloud, LLM fine-tuning, distillation, retrieval-augmented generation, multi-agent systems, semantic and vector search, multi-objective ranking, A/B testing, taking models to production, technical leadership and mentoring
