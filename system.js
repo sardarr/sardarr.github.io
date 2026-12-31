@@ -56,7 +56,7 @@ function explore(arms, random) {
 }
 
 function evaluate(log) {
-  // value of a new policy from the old one's log
+  // value of a new version from the old one's log
   let w = 0, wr = 0;
   for (const { weight, reward } of log) {
     w += weight;
@@ -109,14 +109,14 @@ const size = v => Math.round(100 * 200 ** (v / 100));
 
 const stages = [
   { fn: retrieve, label: 'Clusters visited', min: 0, max: PROBE.length - 1,
-    say: 'Find 100 good candidates among 20,000 titles without scoring all of them. The titles are grouped into 64 clusters, and only the nearest few are searched.',
+    say: 'Find 100 good candidates among 20,000 titles without scoring all of them. The titles are grouped into 64 clusters, and only the nearest few are searched. The red dot is your setting.',
     view: v => {
       const p = PROBE[v], c = curve[v], t = time(i => retrieve(users[i % Q], p));
-      return { t, out: p + ' of 64', svg: axes('share of titles scored', 'recall@10', '0', '100%', '0', '1') + line(curve.map(k => [X(k.scan), Y(k.recall)])) + curve.map(k => `<circle cx="${X(k.scan)}" cy="${Y(k.recall)}" r="3"/>`).join('') + mark(X(c.scan), Y(c.recall)),
-        rows: [['Recall@10', pct(c.recall)], ['Titles scored', num(c.scan * N)], ['Time per request', us(t)], ['Scoring everything', us(exact)]] };
+      return { t, out: p + ' of 64', svg: axes('share of titles scored', 'top 10 found', '0', '100%', '0', '1') + line(curve.map(k => [X(k.scan), Y(k.recall)])) + curve.map(k => `<circle cx="${X(k.scan)}" cy="${Y(k.recall)}" r="3"/>`).join('') + mark(X(c.scan), Y(c.recall)),
+        rows: [['Top 10 found', pct(c.recall)], ['Titles scored', num(c.scan * N)], ['Time per request', us(t)], ['Time to score all', us(exact)]] };
     } },
   { fn: rank, label: 'Weight on engagement', min: 0, max: 100,
-    say: 'Order the candidates for two goals that pull apart. Each point on the curve is a ranking that cannot improve one goal without giving up some of the other.',
+    say: 'Order the candidates for two goals that pull apart. Each point on the curve is a ranking that cannot improve one goal without giving up some of the other. The red dot is your setting.',
     view: v => {
       const w = v / 100, c = slate(w), t = time(i => rank(warm[i % Q], w)), e = front.map(k => k.e), m = front.map(k => k.m);
       const x = k => X(.06 + .88 * (k - Math.min(...e)) / (Math.max(...e) - Math.min(...e))), y = k => Y(.06 + .84 * (k - Math.min(...m)) / (Math.max(...m) - Math.min(...m)));
@@ -124,21 +124,21 @@ const stages = [
         rows: [['Engagement score', c.e.toFixed(3)], ['Revenue score', c.m.toFixed(3)], ['Candidates in, titles out', '100, 10'], ['Time per request', us(t)]] };
     } },
   { fn: explore, label: 'Requests so far', min: 0, max: 3000,
-    say: 'New titles have no history, so some traffic goes to finding out. Each curve is the belief about one title’s play rate. The best title is red.',
+    say: 'New titles have no history, so the system tries them to learn what people play. Each curve is its guess about one title, and narrower means surer. The best title is red.',
     view: v => {
       const { a, right } = arms(v), q = rng(3), t = time(() => explore(a, q)); let top = 0;
       const ds = a.map(k => { const n = k.wins + k.losses + 2, p = (k.wins + 1) / n, l = []; for (let i = 0; i <= 120; i++) { const x = Math.min(.999, Math.max(.001, i / 120)); l.push(k.wins * Math.log(x / p) + k.losses * Math.log((1 - x) / (1 - p))); } const m = Math.max(...l), e = l.map(z => Math.exp(z - m)), s = e.reduce((f, g) => f + g, 0); return e.map(z => z / s); });
       ds.forEach(d => top = Math.max(top, ...d)); top = Math.max(top, .02);
-      return { t, out: num(v), svg: axes('play rate', 'belief', '0', '1', '', '') + ds.map((d, i) => line(d.map((z, j) => [X(j / 120), Y(z / top * .9)]), i === 4 ? '#ab1727' : '#111', i === 4 ? 3 : 1.4)).join(''),
+      return { t, out: num(v), svg: axes('play rate', 'how likely', '0', '1', '', '') + ds.map((d, i) => line(d.map((z, j) => [X(j / 120), Y(z / top * .9)]), i === 4 ? '#ab1727' : '#111', i === 4 ? 3 : 1.4)).join(''),
         rows: [['Shown the best title', v ? pct(right / v) : 'no data'], ['Plays', num(a.reduce((s, k) => s + k.wins, 0))], ['Memory per title', '2 counters'], ['Time per decision', us(t)]] };
     } },
-  { fn: evaluate, label: 'Logged requests', min: 0, max: 100,
-    say: 'Estimate a new policy from the old one’s log before anyone sees it. The band is the 95% interval. It ships only when the whole band is above the current policy.',
+  { fn: evaluate, label: 'Records used', min: 0, max: 100,
+    say: 'Predict how a new version would do, using records from the old one. The shaded band is the uncertainty. It ships only when the whole band is above the dashed line.',
     view: v => {
       const n = size(v), log = logs.slice(0, n), e = evaluate(log), base = .284, t = time(() => evaluate(log)), y = k => Y(Math.min(1, Math.max(0, (k - .2) / .2)));
       const f = Array.from({ length: 41 }, (_, i) => ({ x: X(i / 40), ...evaluate(logs.slice(0, size(i * 2.5))) })), ok = e.mean - e.error > base;
-      return { t, out: num(n), svg: axes('logged requests, log scale', 'play rate', '100', '20,000', '.2', '.4') + `<path d="M${f.map(k => k.x + ' ' + y(k.mean + k.error)).join('L')}L${f.slice().reverse().map(k => k.x + ' ' + y(k.mean - k.error)).join('L')}Z" fill="#1a4b8c" fill-opacity=".16"/>` + line(f.map(k => [k.x, y(k.mean)]), '#1a4b8c') + `<path d="M${L} ${y(base)}H${W - 14}" stroke="#111" stroke-dasharray="5 4"/>` + text(W - 14, y(base) + 18, 'current policy', 'end') + mark(X(v / 100), y(e.mean)),
-        rows: [['New policy', pct(e.mean) + ' ± ' + (100 * e.error).toFixed(1)], ['Current policy', pct(base)], ['Decision', ok ? 'Ship it' : 'Keep logging'], ['Time to evaluate', us(t)]] };
+      return { t, out: num(n), svg: axes('records used, log scale', 'play rate', '100', '20,000', '.2', '.4') + `<path d="M${f.map(k => k.x + ' ' + y(k.mean + k.error)).join('L')}L${f.slice().reverse().map(k => k.x + ' ' + y(k.mean - k.error)).join('L')}Z" fill="#1a4b8c" fill-opacity=".16"/>` + line(f.map(k => [k.x, y(k.mean)]), '#1a4b8c') + `<path d="M${L} ${y(base)}H${W - 14}" stroke="#111" stroke-dasharray="5 4"/>` + text(W - 14, y(base) + 18, 'current version', 'end') + mark(X(v / 100), y(e.mean)),
+        rows: [['New version', pct(e.mean) + ' ± ' + (100 * e.error).toFixed(1)], ['Current version', pct(base)], ['Decision', ok ? 'Ship it' : 'Keep collecting'], ['Time to evaluate', us(t)]] };
     } }
 ];
 const slate = w => { let e = 0, m = 0; warm.forEach(c => rank(c, w).forEach(k => { e += k.engagement; m += k.revenue; })); return { e: e / Q / 10, m: m / Q / 10 }; };
