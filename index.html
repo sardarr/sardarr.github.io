@@ -19,7 +19,13 @@
 <header>
   <h1>Sardar Hamidian</h1>
   <nav aria-label="Main"><a href="./" aria-current="page">Teaching</a> <a href="experience.html">Experience</a> <a href="research.html">Research</a> <a href="https://github.com/sardarr">GitHub</a> <a href="https://www.linkedin.com/in/sardarhamidian/">LinkedIn</a></nav>
-  <p class="who">I teach machine learning at Carnegie Mellon University, where I am an adjunct professor. I am also a Senior Principal Research Scientist at Comcast, working on search, recommendation and conversational AI.</p>
+  <div class="intro">
+    <img src="img/sardar.jpg" width="800" height="1000" alt="Sardar Hamidian">
+    <div>
+      <p class="who">I teach machine learning at Carnegie Mellon University, where I am an adjunct professor. I am also a Senior Principal Research Scientist at Comcast, working on search, recommendation and conversational AI.</p>
+      <p>I have taught graduate machine learning for seven years, first at the George Washington University and now at Carnegie Mellon. What I enjoy most is closing the gap between the textbook and the real world: why a method was designed that way, how to tell whether it is working, and what changes when it meets messy data and real users.</p>
+    </div>
+  </div>
 </header>
 
 <figure class="wide">
@@ -31,20 +37,31 @@
 <section id="teaching">
   <h2>Teaching</h2>
   <div class="body">
-    <h3>Introduction to Machine Learning</h3>
-    <p class="meta">Carnegie Mellon University</p>
-    <p>A first course for master’s students from mixed backgrounds. Lectures come with notebooks, and most ideas are worked by hand with small numbers before any library is used.</p>
-    <ul class="topics">
-      <li>Supervised learning and linear models</li>
-      <li>Estimation: maximum likelihood and MAP</li>
-      <li>Neural networks and backpropagation</li>
-      <li>Reinforcement learning</li>
-      <li>Embeddings, attention and transformers</li>
+    <img class="logo" src="img/cmu.svg" width="179" height="16" alt="Carnegie Mellon University">
+    <h3>11-962 Introduction to Machine Learning</h3>
+    <p class="meta">2026 to present</p>
+    <p>An applied introduction to modern machine learning. It starts with decision trees and nearest neighbors, works through linear models, probability and gradient-based learning, and builds a transformer from scratch. It ends with language models and agents.</p>
+    <ol class="weeks">
+      <li>Machine learning fundamentals and decision trees</li>
+      <li>K-nearest neighbors</li>
+      <li>Linear models</li>
+      <li>MLE, MAP and naïve Bayes</li>
+      <li>Perceptron and logistic regression</li>
+      <li>Autodiff, PyTorch and autograd</li>
+      <li>Midterm exam</li>
+      <li>Deep neural networks</li>
+      <li>Transformers</li>
+      <li>Language modeling</li>
       <li>Unsupervised learning</li>
-      <li>Ensembles</li>
-      <li>Language models, from training to product</li>
-      <li>AI agents</li>
-    </ul>
+      <li>Ensemble methods and mixture of experts</li>
+      <li>Pretraining, fine-tuning and in-context learning</li>
+      <li>Agentic AI</li>
+    </ol>
+    <dl class="rows">
+      <dt>What you need</dt><dd>Comfortable Python, linear algebra, basic calculus and intro probability. No earlier machine learning course.</dd>
+      <dt>How it runs</dt><dd>Learn-by-doing material each week, then one live session to review it, go deeper and work through the notebooks together.</dd>
+      <dt>Grading</dt><dd>Notebooks and four homeworks 35%, two projects 35%, midterm 25%, participation 5%</dd>
+    </dl>
     <figure>
       <svg id="grid" viewBox="0 0 640 482" role="img" aria-label="Four by three gridworld with state values and best actions"></svg>
       <figcaption><b>Figure 2.</b> The gridworld from my reinforcement learning lecture. The goal pays +10, the pit −10 and every other move −1, with <i>γ</i> = 0.9. Numbers are <i>V</i>(<i>s</i>) after <span id="sweeps"></span>, and arrows are the greedy action. With slip, the agent sometimes slides sideways. Raise it and watch the route near the pit change.
@@ -52,6 +69,11 @@
         <label for="slip">Slip probability <output id="slipo"></output></label><input type="range" id="slip" min="0" max="80" step="5" value="20">
       </figcaption>
     </figure>
+
+    <img class="logo gw" src="img/gw.svg" alt="The George Washington University">
+    <h3>Machine Learning and Advanced Machine Learning</h3>
+    <p class="meta">2019 to present</p>
+    <p>Graduate courses covering the foundations of machine learning and deep learning.</p>
   </div>
 </section>
 
