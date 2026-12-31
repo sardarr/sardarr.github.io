@@ -17,7 +17,7 @@ section{margin-top:52px}h1.page+section,.top+section{margin-top:24px}
 
 .hero{position:relative;display:flex;align-items:center;min-height:min(640px,100vh - 90px)}
 .me{position:relative;width:440px}.face{display:block;width:210px;height:auto;margin-bottom:24px}
-.post{margin-top:20px;line-height:1.35}.post img{display:block;width:290px;height:auto;margin-bottom:7px}.post b{display:block;font-size:26px;line-height:1.2}
+.post{margin-top:20px;line-height:1.35}.post img{display:block;width:220px;height:auto;margin-bottom:6px}.post .co{width:112px;margin-top:26px}
 .sky{position:absolute;inset:0 0 0 440px}#globe{display:block;width:100%;height:calc(100% - 30px);cursor:crosshair;touch-action:pan-y}
 .sky figcaption{text-align:center;font-style:italic}
 
