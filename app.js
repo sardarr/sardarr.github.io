@@ -8,67 +8,8 @@ const gamma = (k, r) => { const d = k - 1 / 3, c = 1 / Math.sqrt(9 * d); for (;;
 const beta = (a, b, r) => { const x = gamma(a, r); return x / (x + gamma(b, r)); };
 const argmax = a => a.reduce((m, v, i) => v > a[m] ? i : m, 0);
 const sum = a => a.reduce((x, y) => x + y, 0);
-// Discounted Thompson sampling on drifting arms
-if ($('ridge')) {
-  const cv = $('ridge'), g = cv.getContext('2d'), r = rng(Date.now());
-  const K = 5, G = .985, N = 44, M = 170, STEP = 12;
-  const sig = z => 1 / (1 + Math.exp(-z));
-  const target = [-1.9, -.9, 0, .8, 1.7], z = [...target], A = Array(K).fill(0), B = Array(K).fill(0);
-  let pulls = 0, hits = [], rows = [], paused = false, seen = true, frac = 0, last = 0, W = 0, H = 0;
-  const shuffle = () => { for (let i = K - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [target[i], target[j]] = [target[j], target[i]]; } };
-  const pull = () => {
-    for (let a = 0; a < K; a++) z[a] += .02 * (target[a] - z[a]) + .035 * normal(r);
-    const a = argmax(A.map((_, i) => beta(1 + A[i], 1 + B[i], r))), win = r() < sig(z[a]);
-    for (let i = 0; i < K; i++) { A[i] *= G; B[i] *= G; }
-    win ? A[a]++ : B[a]++;
-    pulls++; hits.push(a === argmax(z)); if (hits.length > 200) hits.shift();
-  };
-  const belief = () => {
-    const h = new Float32Array(M);
-    for (let a = 0; a < K; a++) {
-      const l = []; let mx = -1e9;
-      for (let i = 0; i < M; i++) { const x = (i + .5) / M; l[i] = A[a] * Math.log(x) + B[a] * Math.log(1 - x); mx = Math.max(mx, l[i]); }
-      let s = 0; for (let i = 0; i < M; i++) s += l[i] = Math.exp(l[i] - mx);
-      for (let i = 0; i < M; i++) h[i] += Math.max(0, l[i] / s * M - .75) ** .72;
-    }
-    for (let i = 0; i < M; i++) h[i] = h[i] / 6 * Math.min(1, i / 9, (M - 1 - i) / 9);
-    return h;
-  };
-  const advance = () => { for (let i = 0; i < STEP; i++) pull(); rows.unshift(belief()); if (rows.length > N + 1) rows.pop(); };
-  const draw = () => {
-    g.clearRect(0, 0, W, H);
-    const bot = H - 34, top = H * .4, amp = Math.min(H * .5, 250);
-    for (let i = rows.length - 1; i >= 0; i--) {
-      const t = Math.min(1, Math.max(0, (i - 1 + frac) / N)), p = 1 - (1 - t) ** 1.35, y = bot + (top - bot) * p;
-      const w = Math.min(W - 24, 1180) * (1 - .22 * p), x0 = (W - w) / 2, k = amp * (1 - .4 * p) * (i ? 1 : frac), h = rows[i];
-      g.beginPath();
-      for (let j = 0; j < M; j++) g.lineTo(x0 + j / (M - 1) * w, y - h[j] * k);
-      g.fillStyle = '#fff'; g.fill();
-      g.strokeStyle = '#111'; g.lineWidth = 1.7 - .95 * p; g.stroke();
-    }
-    const best = argmax(z), w = Math.min(W - 24, 1180), x0 = (W - w) / 2;
-    z.forEach((v, a) => { g.fillStyle = a === best ? '#b5121b' : '#111'; g.fillRect(x0 + sig(v) * w - 1, bot + 8, a === best ? 3 : 1.5, a === best ? 20 : 11); });
-  };
-  const stat = () => $('stat').textContent = `So far: ${pulls.toLocaleString('en-US')} pulls, and the best arm in ${Math.round(100 * sum(hits.map(Number)) / hits.length)}% of the last ${hits.length}.`;
-  const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); draw(); };
-  const tick = now => {
-    const dt = Math.min(60, now - last); last = now;
-    if (!paused && seen) { frac += dt / 420; while (frac >= 1) { frac--; advance(); stat(); } draw(); }
-    requestAnimationFrame(tick);
-  };
-  const setPause = v => { paused = v; $('pause').textContent = v ? 'Play' : 'Pause'; };
-  for (let i = 0; i <= N; i++) { if (i === 22) shuffle(); advance(); }
-  frac = 1; stat();
-  $('pause').onclick = () => setPause(!paused);
-  $('shock').onclick = () => { const old = argmax(target); do shuffle(); while (argmax(target) === old); target.forEach((v, a) => z[a] = v); if (paused) { for (let i = 0; i < 12; i++) advance(); frac = 1; stat(); draw(); } };
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) setPause(true);
-  new ResizeObserver(size).observe(cv);
-  new IntersectionObserver(e => seen = e[0].isIntersecting).observe(cv);
-  requestAnimationFrame(tick);
-}
-
 const onSize = (el, f) => new ResizeObserver(f).observe(el);
-const DASH = ['', '9 5', '2 4', ''], INK = ['#b5121b', '#111', '#111', '#999'];
+const DASH = ['', '9 5', '2 4', ''], INK = ['#ab1727', '#111', '#111', '#999'];
 
 // Gridworld: value iteration
 if ($('grid')) {
@@ -87,7 +28,7 @@ if ($('grid')) {
     for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
       const s = key(r, c), x = 1 + c * 159.5, y = 1 + r * 160, m = x + 79.75, w = s === wall;
       o += `<rect x="${x}" y="${y}" width="159.5" height="160" fill="${w ? '#111' : '#fff'}" stroke="#111"/>`;
-      if (s in end) { o += `<text x="${m}" y="${y + 92}" text-anchor="middle" style="font-size:38px;fill:${end[s] > 0 ? '#111' : '#b5121b'}">${end[s] > 0 ? '+10' : '−10'}</text>`; continue; }
+      if (s in end) { o += `<text x="${m}" y="${y + 92}" text-anchor="middle" style="font-size:38px;fill:${end[s] > 0 ? '#111' : '#ab1727'}">${end[s] > 0 ? '+10' : '−10'}</text>`; continue; }
       if (w) continue;
       if (k) { const a = argmax(D.map((_, i) => q(r, c, i))); o += `<path d="M0 17V-17M-8 -8L0 -17L8 -8" transform="translate(${m} ${y + 52}) rotate(${a * 90})" fill="none" stroke="#111" stroke-width="2.4"/>`; }
       o += `<text x="${m}" y="${y + 122}" text-anchor="middle" style="font-size:29px">${V[s].toFixed(2).replace('-', '−')}</text>`;
@@ -173,7 +114,7 @@ if ($('opef')) {
   const draw = () => {
     const s = $('opef'), W = s.clientWidth, H = s.clientHeight; if (!res || !W) return;
     const { V, est } = res, B = 40, lane = (H - B - 26) / 4, X = v => 12 + Math.max(0, Math.min(1, (v - V + .6) / 1.2)) * (W - 24), r = rng(3);
-    let o = `<path d="M${X(V)} 24V${H - B}" stroke="#b5121b" stroke-width="2"/><text x="${X(V)}" y="15" text-anchor="middle" style="fill:#b5121b">true value ${V.toFixed(2)}</text>`;
+    let o = `<path d="M${X(V)} 24V${H - B}" stroke="#ab1727" stroke-width="2"/><text x="${X(V)}" y="15" text-anchor="middle" style="fill:#ab1727">true value ${V.toFixed(2)}</text>`;
     est.forEach((e, i) => {
       const y = 26 + lane * (i + .62), rmse = Math.sqrt(sum(e.map(v => (v - V) ** 2)) / e.length);
       o += `<text x="12" y="${y - lane * .34}">${names[i]}</text><text x="${W - 12}" y="${y - lane * .34}" text-anchor="end">RMSE ${rmse.toFixed(3)}</text>`;

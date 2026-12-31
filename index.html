@@ -4,40 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sardar Hamidian</title>
-<meta name="description" content="Sardar Hamidian teaches machine learning at Carnegie Mellon University and works on personalization and recommendation.">
+<meta name="description" content="Sardar Hamidian teaches machine learning at Carnegie Mellon University and the George Washington University, and builds search and recommendation systems.">
 <meta property="og:title" content="Sardar Hamidian">
-<meta property="og:description" content="Sardar Hamidian teaches machine learning at Carnegie Mellon University and works on personalization and recommendation.">
+<meta property="og:description" content="Sardar Hamidian teaches machine learning at Carnegie Mellon University and the George Washington University, and builds search and recommendation systems.">
 <meta property="og:image" content="https://sardarr.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M1 26C10 26 11 5 16 5s6 21 15 21' fill='none' stroke='%23111' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>Sardar Hamidian</h1>
-  <nav aria-label="Main"><a href="./" aria-current="page">Teaching</a> <a href="experience.html">Experience</a> <a href="research.html">Research</a> <a href="https://github.com/sardarr">GitHub</a> <a href="https://www.linkedin.com/in/sardarhamidian/">LinkedIn</a></nav>
-  <div class="intro">
-    <img src="img/sardar.jpg" width="800" height="1000" alt="Sardar Hamidian">
-    <div>
-      <p class="who">I teach machine learning at Carnegie Mellon University, where I am an adjunct professor. I am also a Senior Principal Research Scientist at Comcast, working on search, recommendation and conversational AI.</p>
-      <p>I have taught graduate machine learning for seven years, first at the George Washington University and now at Carnegie Mellon. What I enjoy most is closing the gap between the textbook and the real world: why a method was designed that way, how to tell whether it is working, and what changes when it meets messy data and real users.</p>
-    </div>
-  </div>
+  <p class="name">Sardar Hamidian</p>
+  <nav aria-label="Main"><a href="./" aria-current="page">Teaching</a> <a href="experience.html">Experience</a> <a href="research.html">Research</a> <a href="https://www.linkedin.com/in/sardarhamidian/">LinkedIn</a></nav>
 </header>
 
-<figure class="wide">
-  <canvas id="ridge" role="img" aria-label="Stacked line plot of a bandit policy's beliefs about five reward rates, updating live"></canvas>
-  <figcaption><b>Figure 1.</b> Thompson sampling on five arms whose reward rates drift, running now. Each line is the sum of the five Beta posteriors after 12 more pulls, with the newest at the front. Ticks are the true rates, and the best one is red. <span id="stat"></span> <button id="shock">Shuffle the rates</button> <button id="pause">Pause</button></figcaption>
-</figure>
+<div class="hero">
+  <img class="face" src="img/sardar.jpg" width="800" height="1000" alt="Sardar Hamidian">
+  <div>
+    <h1>Sardar Hamidian</h1>
+    <p class="role">Adjunct Professor of Machine Learning</p>
+    <a class="school" href="#cmu"><img src="img/cmu.svg" width="179" height="16" alt="Carnegie Mellon University"><span>Introduction to Machine Learning</span></a>
+    <a class="school gw" href="#gwu"><img src="img/gw.svg" alt="The George Washington University"><span>Advanced Machine Learning<br>Machine Learning</span></a>
+    <p class="who">I also build these systems. I am a Senior Principal Research Scientist at Comcast, where I take search, recommendation and conversational AI from algorithm to production.</p>
+  </div>
+</div>
 
 <main>
+<section class="full" id="system">
+  <h2>From algorithm to production</h2>
+  <p class="lead">A small recommender with 20,000 titles, running in your browser now. Pick a stage to see the algorithm, the code that is running, and what it costs.</p>
+  <div id="stages" role="tablist" aria-label="Stages">
+    <button role="tab" id="s0">Retrieve <small></small></button>
+    <button role="tab" id="s1">Rank <small></small></button>
+    <button role="tab" id="s2">Explore <small></small></button>
+    <button role="tab" id="s3">Evaluate <small></small></button>
+  </div>
+  <div id="panel" role="tabpanel">
+    <div class="alg"><h3>Algorithm</h3><p id="say"></p><svg id="plot" viewBox="0 0 440 300" role="img" aria-label="Chart for the selected stage"></svg></div>
+    <div class="src"><h3>Code</h3><pre tabindex="0"><code id="code"></code></pre></div>
+    <div class="prod"><h3>Production</h3><dl id="facts"></dl><label for="knob"><span id="knobl"></span><output id="knobo" for="knob"></output></label><input type="range" id="knob"></div>
+  </div>
+  <p class="note">Titles and users are synthetic. Times are measured on your device.</p>
+</section>
+
 <section id="teaching">
   <h2>Teaching</h2>
   <div class="body">
-    <img class="logo" src="img/cmu.svg" width="179" height="16" alt="Carnegie Mellon University">
+    <img class="logo" id="cmu" src="img/cmu.svg" width="179" height="16" alt="Carnegie Mellon University">
     <h3>11-962 Introduction to Machine Learning</h3>
     <p class="meta">2026 to present</p>
     <p>An applied introduction to modern machine learning. It starts with decision trees and nearest neighbors, works through linear models, probability and gradient-based learning, and builds a transformer from scratch. It ends with language models and agents.</p>
@@ -64,16 +80,26 @@
     </dl>
     <figure>
       <svg id="grid" viewBox="0 0 640 482" role="img" aria-label="Four by three gridworld with state values and best actions"></svg>
-      <figcaption><b>Figure 2.</b> The gridworld from my reinforcement learning lecture. The goal pays +10, the pit −10 and every other move −1, with <i>γ</i> = 0.9. Numbers are <i>V</i>(<i>s</i>) after <span id="sweeps"></span>, and arrows are the greedy action. With slip, the agent sometimes slides sideways. Raise it and watch the route near the pit change.
+      <figcaption>The gridworld from my reinforcement learning lecture. The goal pays +10, the pit −10 and every other move −1, with <i>γ</i> = 0.9. Numbers are <i>V</i>(<i>s</i>) after <span id="sweeps"></span>, and arrows are the greedy action. With slip, the agent sometimes slides sideways. Raise it and watch the route near the pit change.
         <div class="ctl"><button id="sweep">One sweep</button> <button id="solve">Run to convergence</button> <button id="zero">Reset to zero</button></div>
         <label for="slip">Slip probability <output id="slipo"></output></label><input type="range" id="slip" min="0" max="80" step="5" value="20">
       </figcaption>
     </figure>
 
-    <img class="logo gw" src="img/gw.svg" alt="The George Washington University">
-    <h3>Machine Learning and Advanced Machine Learning</h3>
-    <p class="meta">2019 to present</p>
-    <p>Graduate courses covering the foundations of machine learning and deep learning.</p>
+    <img class="logo gw" id="gwu" src="img/gw.svg" alt="The George Washington University">
+    <h3>CS 6365 Advanced Machine Learning</h3>
+    <p class="meta">Spring 2026, with Armin Mehrabian</p>
+    <p>A graduate course on graphs, recommendation and search, with lectures that run as notebooks.</p>
+    <dl class="rows">
+      <dt>Weeks 1 to 5</dt><dd>Machine learning with graphs: graph theory, node embeddings, message passing and graph neural networks</dd>
+      <dt>Weeks 6 to 10</dt><dd>Recommendation systems: content-based, collaborative and hybrid models, matrix factorization, deep learning and evaluation</dd>
+      <dt>Weeks 11 to 14</dt><dd>Search and information retrieval: PageRank, BM25, semantic search, personalization and retrieval-augmented generation</dd>
+      <dt>What you need</dt><dd>Introductory machine learning, Python, linear algebra and probability</dd>
+      <dt>Grading</dt><dd>In-class quizzes 40%, homework 30%, group project 30%</dd>
+    </dl>
+    <h3>Machine Learning</h3>
+    <p>A graduate course on the foundations of machine learning and deep learning. I have taught at GW since 2019.</p>
+    <p>What I enjoy most is closing the gap between the textbook and the real world: why a method was designed that way, how to tell whether it is working, and what changes when it meets messy data and real users.</p>
   </div>
 </section>
 
@@ -86,5 +112,6 @@
 </main>
 <footer>The figures use synthetic data and are computed in your browser. Opinions here are mine, not my employers’.</footer>
 <script src="app.js"></script>
+<script src="system.js"></script>
 </body>
 </html>
