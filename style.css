@@ -60,3 +60,6 @@ footer{margin-top:70px;padding:16px 0 44px;border-top:1px solid var(--ink);font-
  .topics{columns:1}.rows{grid-template-columns:minmax(0,1fr)}.rows dt{border:0;padding-bottom:0}.rows dd{padding-top:2px}.eq{margin-left:0;font-size:21px}#ranks li{grid-template-columns:18px minmax(0,1fr) 48px 44px 44px}
  #ridge{height:300px}
 }
+
+.body p.after{margin-top:26px}
+@media(max-width:620px){nav{display:flex;flex-wrap:wrap;gap:4px 13px;font-size:16px}nav a{margin:0}}
