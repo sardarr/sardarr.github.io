@@ -35,6 +35,7 @@ input[type=range]{width:100%;height:30px;margin:0;accent-color:var(--link);curso
 
 .weeks{columns:2;column-gap:40px;margin:8px 0 0;padding-left:1.1em}.weeks li{break-inside:avoid;padding-bottom:4px;line-height:1.35}
 .rows{display:grid;grid-template-columns:200px minmax(0,1fr);gap:9px 24px;margin:18px 0 0}.body>.rows{max-width:860px}.rows dt,.rows dd{margin:0;line-height:1.4}
+.areas{row-gap:16px}.rows.areas{grid-template-columns:230px minmax(0,1fr)}
 .body p.after{margin-top:22px}
 
 #ranks{list-style:none;padding:0}
@@ -64,6 +65,6 @@ footer{margin-top:64px;padding-bottom:40px;font-size:17px;color:var(--grey)}
 }
 @media(max-width:600px){
  body{font-size:19px}header,main,footer,.hero{width:calc(100% - 36px)}nav{gap:0 16px}h1{font-size:36px}.face{width:170px}.top img{width:130px}
- .weeks{columns:1}.rows{grid-template-columns:minmax(0,1fr);gap:0}.rows dd{margin-bottom:12px}.eq{margin-left:0;font-size:21px}pre{font-size:12.5px}
+ .weeks{columns:1}.rows,.rows.areas{grid-template-columns:minmax(0,1fr);gap:0}.rows dd{margin-bottom:12px}.eq{margin-left:0;font-size:21px}pre{font-size:12.5px}
  #ranks li{grid-template-columns:18px minmax(0,1fr) 48px 44px 44px}
 }

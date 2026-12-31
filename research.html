@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Research, Sardar Hamidian</title>
-<meta name="description" content="Research areas, skills and papers of Sardar Hamidian: bandits, off-policy evaluation, learning to rank, recommendation and language.">
+<meta name="description" content="Research areas, skills and papers of Sardar Hamidian: natural language processing, computer vision, chatbots, agentic AI, language models, recommendation and search.">
 <meta property="og:title" content="Research, Sardar Hamidian">
-<meta property="og:description" content="Research areas, skills and papers of Sardar Hamidian: bandits, off-policy evaluation, learning to rank, recommendation and language.">
+<meta property="og:description" content="Research areas, skills and papers of Sardar Hamidian: natural language processing, computer vision, chatbots, agentic AI, language models, recommendation and search.">
 <meta property="og:image" content="https://sardarr.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M1 26C10 26 11 5 16 5s6 21 15 21' fill='none' stroke='%23111' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,600;1,400&family=Libertinus+Math&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3e9902cb">
+<link rel="stylesheet" href="style.css?v=e1e543dd">
 </head>
 <body>
 <header>
@@ -26,7 +26,52 @@
 <section id="research">
   <h2>Areas</h2>
   <div class="body">
-    <p>I work on recommender systems: how to choose what to show, how to learn from what people do with it, and how to tell whether a new policy is better before it ships. Earlier work was in natural language processing, mostly on rumors and belief in social media, and in medical imaging.</p>
+    <p>I work on applied AI: language, vision, recommendation, search, chatbots and agents. What connects them is getting a method out of a paper and into something people can rely on.</p>
+    <dl class="rows areas">
+      <dt>Natural language processing</dt><dd>Understanding what people write and how sure they are of it. My PhD was on rumors and factuality in social media, and I have kept working on classification, stance, belief and sentence meaning. (<a href="https://aclanthology.org/W16-0403/">WASSA 2016</a>, <a href="https://aclanthology.org/S19-2195/">SemEval 2019</a>, <a href="https://aclanthology.org/2021.findings-emnlp.387/">EMNLP Findings 2021</a>)</dd>
+      <dt>Computer vision and medical imaging</dt><dd>3D convolutional networks that find lung nodules in chest CT scans, work I began at the FDA. I am also interested in models that read images and text together. (<a href="https://doi.org/10.1117/12.2255795">SPIE 2017</a>, <a href="https://doi.org/10.1109/jbhi.2018.2879449">IEEE JBHI 2019</a>)</dd>
+      <dt>Chatbots and voice assistants</dt><dd>Assistants that hold a conversation over several turns, remember what was said, answer from real content, and reply fast enough to be spoken aloud.</dd>
+      <dt>Agentic AI and AI tools</dt><dd>Systems where several agents plan, call tools and share memory to finish a task, and AI built into everyday tools to take over repetitive work.</dd>
+      <dt>Large language models</dt><dd>Fine-tuning, distillation, retrieval-augmented generation and running small models on your own hardware. I also study where a language model improves an existing system and where it does not. (<a href="https://arxiv.org/abs/2505.02693">UMAP 2025</a>, <a href="https://doi.org/10.1145/3805712.3808485">SIGIR 2026</a>, <a href="https://arxiv.org/abs/2609.38999">preprint 2026</a>)</dd>
+      <dt>Recommendation and personalization</dt><dd>Choosing what to show each person, including new users and new titles with no history, and balancing goals that compete. (<a href="https://aclanthology.org/2024.lrec-main.766/">LREC-COLING 2024</a>, <a href="https://doi.org/10.1145/3705328.3748142">RecSys 2025</a>)</dd>
+      <dt>Search and ranking</dt><dd>Semantic and vector search, learning to rank, and merging results from several sources into one list. (<a href="https://dl.acm.org/doi/10.1145/3477495.3536334">SIGIR 2022</a>)</dd>
+      <dt>Trustworthy AI and evaluation</dt><dd>Guardrails, content moderation, misinformation and political ads, along with ways to tell whether a system works before and after it ships. (<a href="https://doi.org/10.1145/3726302.3731962">SIGIR 2025</a>, <a href="https://doi.org/10.1145/3705328.3748137">RecSys 2025</a>, <a href="https://arxiv.org/abs/2004.09745">MISDOOM 2020</a>)</dd>
+      <dt>AI for health</dt><dd>Besides the CT work, measuring how language differs in schizophrenia. (<a href="https://aclanthology.org/2022.louhi-1.20/">LOUHI 2022</a>)</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="body">
+    <dl class="rows">
+      <dt>Language</dt><dd>Large language models, fine-tuning, distillation, retrieval-augmented generation, embeddings, sequence labeling, text classification</dd>
+      <dt>Agents and chatbots</dt><dd>Conversational AI, voice assistants, multi-agent systems, tool use and memory, guardrails</dd>
+      <dt>Vision</dt><dd>Convolutional networks, 3D medical imaging, multimodal models</dd>
+      <dt>Recommendation</dt><dd>Personalization, contextual recommendation, collaborative filtering, cold start, multi-objective ranking, knowledge graphs</dd>
+      <dt>Search and ranking</dt><dd>Learning to rank, semantic and vector search, reranking, merging results across indices, ranking metrics</dd>
+      <dt>Decisions and evaluation</dt><dd>Multi-armed bandits, off-policy evaluation, reinforcement learning, simulation, A/B testing, metric design, quality monitoring</dd>
+      <dt>Machine learning</dt><dd>Deep learning, transformers, ensembles, probabilistic models, unsupervised learning</dd>
+      <dt>Building</dt><dd>Python, PyTorch, Hugging Face, PySpark, MLflow, Optuna, AWS, Google Cloud, taking models to production</dd>
+      <dt>Teaching and leading</dt><dd>Course design, lectures, notebooks, technical leadership, mentoring</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="papers">
+  <h2>Papers</h2>
+  <div class="body">
+    <label for="q">Search the list. Results are ranked with BM25.</label>
+    <input id="q" type="search" placeholder="cold start" autocomplete="off">
+    <ol id="list"></ol>
+    <p class="meta">Also on <a href="https://dblp.org/pid/185/6506.html">DBLP</a> and the <a href="https://aclanthology.org/people/sardar-hamidian/unverified/">ACL Anthology</a>.</p>
+  </div>
+</section>
+
+<section id="examples">
+  <h2>Examples you can run</h2>
+  <div class="body">
+    <p>Three ideas behind recommendation and search, on synthetic data.</p>
 
     <h3>Multi-armed bandits</h3>
     <p>A recommender only sees feedback on what it shows, so it has to spend some of its traffic finding out. The cost of that is regret:</p>
@@ -79,32 +124,6 @@
     <div class="prod"><dl id="facts"></dl><label for="knob"><span id="knobl"></span><output id="knobo" for="knob"></output></label><input type="range" id="knob"></div>
   </div>
   <p class="note">Times are measured on your device.</p>
-  </div>
-</section>
-
-<section id="skills">
-  <h2>Skills</h2>
-  <div class="body">
-    <dl class="rows">
-      <dt>Recommendation</dt><dd>Personalization, contextual recommendation, collaborative filtering, cold start, multi-objective ranking, knowledge graphs</dd>
-      <dt>Search and ranking</dt><dd>Learning to rank, semantic and vector search, reranking, merging results across indices, ranking metrics</dd>
-      <dt>Decisions and evaluation</dt><dd>Multi-armed bandits, off-policy evaluation, reinforcement learning, simulation, A/B testing, metric design, quality monitoring</dd>
-      <dt>Language</dt><dd>Large language models, fine-tuning, distillation, retrieval-augmented generation, embeddings, sequence labeling, text classification</dd>
-      <dt>Agents and voice</dt><dd>Conversational AI, voice assistants, multi-agent systems, tool use and memory, guardrails</dd>
-      <dt>Machine learning</dt><dd>Deep learning, transformers, computer vision, ensembles, probabilistic models, unsupervised learning</dd>
-      <dt>Building</dt><dd>Python, PyTorch, Hugging Face, PySpark, MLflow, Optuna, AWS, Google Cloud, taking models to production</dd>
-      <dt>Teaching and leading</dt><dd>Course design, lectures, notebooks, technical leadership, mentoring</dd>
-    </dl>
-  </div>
-</section>
-
-<section id="papers">
-  <h2>Papers</h2>
-  <div class="body">
-    <label for="q">Search the list. Results are ranked with BM25.</label>
-    <input id="q" type="search" placeholder="cold start" autocomplete="off">
-    <ol id="list"></ol>
-    <p class="meta">Also on <a href="https://dblp.org/pid/185/6506.html">DBLP</a> and the <a href="https://aclanthology.org/people/sardar-hamidian/unverified/">ACL Anthology</a>.</p>
   </div>
 </section>
 </main>
