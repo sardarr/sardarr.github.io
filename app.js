@@ -8,11 +8,8 @@ const gamma = (k, r) => { const d = k - 1 / 3, c = 1 / Math.sqrt(9 * d); for (;;
 const beta = (a, b, r) => { const x = gamma(a, r); return x / (x + gamma(b, r)); };
 const argmax = a => a.reduce((m, v, i) => v > a[m] ? i : m, 0);
 const sum = a => a.reduce((x, y) => x + y, 0);
-const MAGMA = [[11,7,22],[59,15,112],[140,41,129],[222,73,104],[254,159,109],[252,253,191]];
-const magma = t => { t = Math.max(0, Math.min(.9999, t)) * 5; const i = t | 0, f = t - i; return `rgb(${MAGMA[i].map((c, k) => Math.round(c + (MAGMA[i + 1][k] - c) * f))})`; };
-
-/* ---------- Hero: discounted Thompson sampling on drifting arms ---------- */
-{
+// Discounted Thompson sampling on drifting arms
+if ($('ridge')) {
   const cv = $('ridge'), g = cv.getContext('2d'), r = rng(Date.now());
   const K = 5, G = .985, N = 44, M = 170, STEP = 12;
   const sig = z => 1 / (1 + Math.exp(-z));
@@ -40,25 +37,19 @@ const magma = t => { t = Math.max(0, Math.min(.9999, t)) * 5; const i = t | 0, f
   const advance = () => { for (let i = 0; i < STEP; i++) pull(); rows.unshift(belief()); if (rows.length > N + 1) rows.pop(); };
   const draw = () => {
     g.clearRect(0, 0, W, H);
-    const small = W < 820, bot = H - (small ? 285 : 150), top = H * (small ? .47 : .56), amp = Math.min(H * .3, 270);
+    const bot = H - 34, top = H * .4, amp = Math.min(H * .5, 250);
     for (let i = rows.length - 1; i >= 0; i--) {
-      const t = Math.min(1, Math.max(0, (i - 1 + frac) / N)), p = 1 - (1 - t) ** 1.5, y = bot + (top - bot) * p;
-      const w = W * (1.04 - .4 * p), x0 = (W - w) / 2, k = amp * (1 - .58 * p), h = rows[i];
-      const grow = i === 0 ? frac : 1;
+      const t = Math.min(1, Math.max(0, (i - 1 + frac) / N)), p = 1 - (1 - t) ** 1.35, y = bot + (top - bot) * p;
+      const w = Math.min(W - 24, 1180) * (1 - .22 * p), x0 = (W - w) / 2, k = amp * (1 - .4 * p) * (i ? 1 : frac), h = rows[i];
       g.beginPath();
-      for (let j = 0; j < M; j++) g.lineTo(x0 + j / (M - 1) * w, y - h[j] * k * grow);
-      g.save(); g.lineTo(x0 + w, y + 6); g.lineTo(x0, y + 6); g.fillStyle = '#0b0716'; g.fill(); g.restore();
-      const gr = g.createLinearGradient(0, y, 0, y - k * .95), f = 1 - .62 * p;
-      gr.addColorStop(0, magma(.36 * f)); gr.addColorStop(.25, magma(.66 * f)); gr.addColorStop(1, magma(f));
-      g.beginPath();
-      for (let j = 0; j < M; j++) g.lineTo(x0 + j / (M - 1) * w, y - h[j] * k * grow);
-      g.strokeStyle = gr; g.lineWidth = 2.4 - 1.5 * p; g.stroke();
+      for (let j = 0; j < M; j++) g.lineTo(x0 + j / (M - 1) * w, y - h[j] * k);
+      g.fillStyle = '#fff'; g.fill();
+      g.strokeStyle = '#111'; g.lineWidth = 1.7 - .95 * p; g.stroke();
     }
-    g.font = '13px "Chivo Mono",monospace'; g.textAlign = 'center';
-    const best = argmax(z), w = W * 1.04, x0 = -W * .02;
-    z.forEach((v, a) => { const x = x0 + sig(v) * w; g.fillStyle = a === best ? '#fcfdbf' : '#b9a9c6'; g.fillRect(x - 1, bot + 10, 2, a === best ? 16 : 9); if (a === best) g.fillText('best arm', Math.min(W - 40, Math.max(40, x)), bot + 42); });
+    const best = argmax(z), w = Math.min(W - 24, 1180), x0 = (W - w) / 2;
+    z.forEach((v, a) => { g.fillStyle = a === best ? '#b5121b' : '#111'; g.fillRect(x0 + sig(v) * w - 1, bot + 8, a === best ? 3 : 1.5, a === best ? 20 : 11); });
   };
-  const stat = () => $('stat').textContent = `${pulls.toLocaleString('en-US')} pulls, best arm chosen in ${Math.round(100 * sum(hits.map(Number)) / hits.length)}% of the last ${hits.length}`;
+  const stat = () => $('stat').textContent = `So far: ${pulls.toLocaleString('en-US')} pulls, and the best arm in ${Math.round(100 * sum(hits.map(Number)) / hits.length)}% of the last ${hits.length}.`;
   const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); draw(); };
   const tick = now => {
     const dt = Math.min(60, now - last); last = now;
@@ -73,20 +64,51 @@ const magma = t => { t = Math.max(0, Math.min(.9999, t)) * 5; const i = t | 0, f
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) setPause(true);
   new ResizeObserver(size).observe(cv);
   new IntersectionObserver(e => seen = e[0].isIntersecting).observe(cv);
-  document.fonts?.ready.then(draw);
   requestAnimationFrame(tick);
 }
 
 const onSize = (el, f) => new ResizeObserver(f).observe(el);
-const HUE = ['#fcfdbf', '#fe9f6d', '#e44f6b', '#b765c9'];
+const DASH = ['', '9 5', '2 4', ''], INK = ['#b5121b', '#111', '#111', '#999'];
 
-/* ---------- Lab 1: regret race ---------- */
-{
+// Gridworld: value iteration
+if ($('grid')) {
+  const R = 3, C = 4, G = .9, D = [[-1, 0], [0, 1], [1, 0], [0, -1]], wall = '1,1', end = { '0,3': 10, '1,3': -10 };
+  let V, k;
+  const key = (r, c) => `${r},${c}`;
+  const move = (r, c, a) => { const y = r + D[a][0], x = c + D[a][1]; return y < 0 || y >= R || x < 0 || x >= C || key(y, x) === wall ? key(r, c) : key(y, x); };
+  const value = s => s in end ? end[s] : -1 + G * V[s];
+  const q = (r, c, a) => { const p = $('slip').value / 100; return (1 - p) * value(move(r, c, a)) + p / 2 * (value(move(r, c, (a + 1) % 4)) + value(move(r, c, (a + 3) % 4))); };
+  const cells = []; for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) if (key(r, c) !== wall && !(key(r, c) in end)) cells.push([r, c]);
+  const sweep = () => { const n = {}; let d = 0; for (const [r, c] of cells) { const s = key(r, c); n[s] = Math.max(...D.map((_, a) => q(r, c, a))); d = Math.max(d, Math.abs(n[s] - V[s])); } V = n; k++; return d; };
+  const zero = () => { V = Object.fromEntries(cells.map(([r, c]) => [key(r, c), 0])); k = 0; };
+  const solve = () => { while (sweep() > 1e-4 && k < 500); };
+  const draw = () => {
+    let o = '';
+    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+      const s = key(r, c), x = 1 + c * 159.5, y = 1 + r * 160, m = x + 79.75, w = s === wall;
+      o += `<rect x="${x}" y="${y}" width="159.5" height="160" fill="${w ? '#111' : '#fff'}" stroke="#111"/>`;
+      if (s in end) { o += `<text x="${m}" y="${y + 92}" text-anchor="middle" style="font-size:38px;fill:${end[s] > 0 ? '#111' : '#b5121b'}">${end[s] > 0 ? '+10' : '−10'}</text>`; continue; }
+      if (w) continue;
+      if (k) { const a = argmax(D.map((_, i) => q(r, c, i))); o += `<path d="M0 17V-17M-8 -8L0 -17L8 -8" transform="translate(${m} ${y + 52}) rotate(${a * 90})" fill="none" stroke="#111" stroke-width="2.4"/>`; }
+      o += `<text x="${m}" y="${y + 122}" text-anchor="middle" style="font-size:29px">${V[s].toFixed(2).replace('-', '−')}</text>`;
+      if (s === '2,0') o += `<text x="${x + 9}" y="${y + 150}" style="font-size:18px">start</text>`;
+    }
+    $('grid').innerHTML = o; $('sweeps').textContent = `${k} sweep${k === 1 ? '' : 's'}`; $('slipo').textContent = ($('slip').value / 100).toFixed(2);
+  };
+  $('sweep').onclick = () => { sweep(); draw(); };
+  $('solve').onclick = () => { solve(); draw(); };
+  $('zero').onclick = () => { zero(); draw(); };
+  $('slip').oninput = () => { zero(); solve(); draw(); };
+  zero(); solve(); draw();
+}
+
+// Regret race
+if ($('racef')) {
   const T = 1000, RUNS = 60, K = 5, names = ['Thompson', 'UCB1', 'ε-greedy', 'Random'];
   let seed = 7, curves = [];
   const run = () => {
     const gap = $('gap').value / 100, eps = $('eps').value / 100, r = rng(seed);
-    $('gapo').textContent = `+${Math.round(gap * 100)} points`; $('epso').textContent = eps.toFixed(2);
+    $('gapo').textContent = gap.toFixed(2); $('epso').textContent = eps.toFixed(2);
     curves = names.map(() => new Float64Array(T));
     for (let q = 0; q < RUNS; q++) {
       const p = Array.from({ length: K }, () => .2 + .2 * r()), b = r() * K | 0; p[b] = 0; p[b] = Math.max(...p) + gap;
@@ -110,21 +132,21 @@ const HUE = ['#fcfdbf', '#fe9f6d', '#e44f6b', '#b765c9'];
     if (!curves.length || !W) return;
     const mx = Math.max(...curves.map(c => c[T - 1])) * 1.05, X = t => L + t / T * (W - L - R), Y = v => H - B - v / mx * (H - B - top);
     const step = [1, 2, 5, 10, 20, 50, 100, 200].find(q => mx / q <= 5) || 200;
-    let o = ''; for (let v = 0; v <= mx; v += step) o += `<path d="M${L} ${Y(v)}H${W - R}" stroke="#3b2556"/><text x="${L - 8}" y="${Y(v) + 5}" text-anchor="end">${v}</text>`;
+    let o = ''; for (let v = 0; v <= mx; v += step) o += `<path d="M${L} ${Y(v)}H${W - R}" stroke="#ddd"/><text x="${L - 8}" y="${Y(v) + 5}" text-anchor="end">${v}</text>`;
     o += `<text x="${L}" y="${H - 10}">0</text><text x="${W - R}" y="${H - 10}" text-anchor="end">1,000 pulls</text>`;
     const lab = curves.map((c, i) => ({ i, y: Y(c[T - 1]) })).sort((a, b) => a.y - b.y);
     lab.forEach((l, i) => { if (i) l.y = Math.max(l.y, lab[i - 1].y + 18); });
     const over = lab[3].y - (H - B); if (over > 0) for (let i = 3, lim = H - B; i >= 0; i--, lim -= 18) lab[i].y = Math.min(lab[i].y, lim);
-    curves.forEach((c, i) => { let d = ''; for (let t = 0; t < T; t += 8) d += `${t ? 'L' : 'M'}${X(t).toFixed(1)} ${Y(c[t]).toFixed(1)}`; o += `<path d="${d}L${X(T)} ${Y(c[T - 1])}" fill="none" stroke="${HUE[i]}" stroke-width="${i ? 3 : 5}" stroke-linejoin="round"/>`; });
-    lab.forEach(l => o += `<text x="${W - R + 10}" y="${l.y + 5}" style="fill:${HUE[l.i]}">${names[l.i]}</text>`);
+    curves.forEach((c, i) => { let d = ''; for (let t = 0; t < T; t += 8) d += `${t ? 'L' : 'M'}${X(t).toFixed(1)} ${Y(c[t]).toFixed(1)}`; o += `<path d="${d}L${X(T)} ${Y(c[T - 1])}" fill="none" stroke="${INK[i]}" stroke-width="${i ? 1.8 : 2.6}" stroke-dasharray="${DASH[i]}"/>`; });
+    lab.forEach(l => o += `<text x="${W - R + 10}" y="${l.y + 5}" style="fill:${l.i ? '#111' : INK[0]}">${names[l.i]}</text>`);
     s.innerHTML = o;
   };
   $('gap').oninput = $('eps').oninput = run; $('rerun').onclick = () => { seed = Math.random() * 1e9 | 0; run(); };
   onSize($('racef'), draw); run();
 }
 
-/* ---------- Lab 2: off-policy evaluation ---------- */
-{
+// Off-policy evaluation
+if ($('opef')) {
   const C = 4, K = 6, REPS = 110, names = ['Direct', 'IPS', 'SNIPS', 'Doubly robust'], r0 = rng(21);
   const mat = f => Array.from({ length: C }, () => Array.from({ length: K }, f));
   const q = mat(() => .1 + .7 * r0()), qh = q.map(v => v.map(x => Math.min(.95, Math.max(.02, .55 * x + .1 + .1 * r0())))), s0 = mat(() => 1.6 * normal(r0));
@@ -151,11 +173,11 @@ const HUE = ['#fcfdbf', '#fe9f6d', '#e44f6b', '#b765c9'];
   const draw = () => {
     const s = $('opef'), W = s.clientWidth, H = s.clientHeight; if (!res || !W) return;
     const { V, est } = res, B = 40, lane = (H - B - 26) / 4, X = v => 12 + Math.max(0, Math.min(1, (v - V + .6) / 1.2)) * (W - 24), r = rng(3);
-    let o = `<path d="M${X(V)} 24V${H - B}" stroke="#fcfdbf" stroke-width="2"/><text x="${X(V)}" y="15" text-anchor="middle" style="fill:#fcfdbf">true value ${V.toFixed(2)}</text>`;
+    let o = `<path d="M${X(V)} 24V${H - B}" stroke="#b5121b" stroke-width="2"/><text x="${X(V)}" y="15" text-anchor="middle" style="fill:#b5121b">true value ${V.toFixed(2)}</text>`;
     est.forEach((e, i) => {
       const y = 26 + lane * (i + .62), rmse = Math.sqrt(sum(e.map(v => (v - V) ** 2)) / e.length);
-      o += `<text x="12" y="${y - lane * .34}" style="fill:${HUE[(i + 3) % 4]}">${names[i]}</text><text x="${W - 12}" y="${y - lane * .34}" text-anchor="end">RMSE ${rmse.toFixed(3)}</text>`;
-      e.forEach(v => o += `<circle cx="${X(v).toFixed(1)}" cy="${(y + (r() - .5) * lane * .42).toFixed(1)}" r="4" fill="${HUE[(i + 3) % 4]}" fill-opacity=".5"/>`);
+      o += `<text x="12" y="${y - lane * .34}">${names[i]}</text><text x="${W - 12}" y="${y - lane * .34}" text-anchor="end">RMSE ${rmse.toFixed(3)}</text>`;
+      e.forEach(v => o += `<circle cx="${X(v).toFixed(1)}" cy="${(y + (r() - .5) * lane * .42).toFixed(1)}" r="3.2" fill="#111" fill-opacity=".38"/>`);
     });
     o += `<text x="12" y="${H - 10}">0.6 too low</text><text x="${W - 12}" y="${H - 10}" text-anchor="end">0.6 too high</text>`;
     s.innerHTML = o;
@@ -163,28 +185,27 @@ const HUE = ['#fcfdbf', '#fe9f6d', '#e44f6b', '#b765c9'];
   $('div').oninput = $('logn').oninput = run; onSize($('opef'), draw); run();
 }
 
-/* ---------- Lab 3: learning to rank ---------- */
-{
+// Learning to rank
+if ($('ranks')) {
   const start = [['Exact title match', 3], ['Same director', 2], ['Watched last week', 0], ['Trending tonight', 1], ['Similar plot embedding', 2], ['Shares one keyword', 0]];
   let L = [2, 5, 3, 1, 4, 0].map(i => start[i]);
   const gain = (d, i) => (2 ** d[1] - 1) / Math.log2(i + 2), dcg = l => sum(l.map(gain)), ideal = dcg([...start].sort((a, b) => b[1] - a[1]));
   const swap = (l, i, j) => { const c = [...l]; [c[i], c[j]] = [c[j], c[i]]; return c; };
   const best = () => { let b = { d: 1e-9 }; for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) { const d = (dcg(swap(L, i, j)) - dcg(L)) / ideal; if (d > b.d) b = { d, i, j }; } return b; };
   const draw = msg => {
-    const mx = 7;
-    $('ranks').innerHTML = L.map((d, i) => `<li style="--c:${['#3b0f70', '#641a80', '#a5317e', '#d2456f'][d[1]]}"><i style="width:${Math.max(1, gain(d, i) / mx * 100)}%"></i><span class="n">${i + 1}</span><span class="t">${d[0]}</span><span class="g">rel ${d[1]}, gain ${gain(d, i).toFixed(2)}</span><button data-m="${i},-1" aria-label="Move ${d[0]} up"${i ? '' : ' disabled'}>↑</button><button data-m="${i},1" aria-label="Move ${d[0]} down"${i < 5 ? '' : ' disabled'}>↓</button></li>`).join('');
+    $('ranks').innerHTML = L.map((d, i) => `<li><span>${i + 1}</span><span class="t">${d[0]}<small>relevance ${d[1]}, gain ${gain(d, i).toFixed(2)}</small></span><span><i style="width:${gain(d, i) / 7 * 100}%"></i></span><button data-m="${i},-1" aria-label="Move ${d[0]} up"${i ? '' : ' disabled'}>↑</button><button data-m="${i},1" aria-label="Move ${d[0]} down"${i < 5 ? '' : ' disabled'}>↓</button></li>`).join('');
     $('ndcg').textContent = (dcg(L) / ideal).toFixed(3);
     const b = best(); $('step').disabled = b.i === undefined;
-    $('stepo').textContent = msg || (b.i === undefined ? 'Ideal order reached.' : '');
+    $('stepo').textContent = msg || (b.i === undefined ? 'This is the ideal order.' : '');
   };
   $('ranks').onclick = e => { const m = e.target.closest('[data-m]'); if (!m) return; const [i, k] = m.dataset.m.split(',').map(Number); L = swap(L, i, i + k); draw(); (document.querySelector(`[data-m="${i + k},${k}"]:not(:disabled)`) || document.querySelector(`[data-m="${i + k},${-k}"]`)).focus(); };
-  $('step').onclick = () => { const b = best(); L = swap(L, b.i, b.j); draw(`Swapped ${b.i + 1} and ${b.j + 1}: +${b.d.toFixed(3)} nDCG.${best().i === undefined ? ' Ideal order reached.' : ''}`); };
+  $('step').onclick = () => { const b = best(); L = swap(L, b.i, b.j); draw(`Swapping ${b.i + 1} and ${b.j + 1} gained ${b.d.toFixed(3)}.${best().i === undefined ? ' This is the ideal order.' : ''}`); };
   $('mix').onclick = () => { do L = [...L].sort(() => Math.random() - .5); while (dcg(L) / ideal > .8); draw(); };
   draw();
 }
 
-/* ---------- Papers: BM25 over titles, venues, authors and topics ---------- */
-{
+// Papers: BM25 over titles, venues, authors and topics
+if ($('list')) {
   const ACL = 'https://aclanthology.org/', RS = 'https://recsys.acm.org/recsys25/accepted-contributions/';
   const P = [
     [2026, 'When LLM-Inferred User Context Adds Value in Production Streaming Recommendation', 'Milad Sabouri, Neeraj Sharma, Sardar Hamidian, Shaghayegh Agah', 'arXiv preprint', 'https://arxiv.org/abs/2609.38999', 'large language models personalization'],
@@ -205,11 +226,9 @@ const HUE = ['#fcfdbf', '#fe9f6d', '#e44f6b', '#b765c9'];
   const df = {}; D.forEach(d => new Set(d).forEach(t => df[t] = (df[t] || 0) + 1));
   const score = (q, d) => sum(q.map(t => { const f = d.filter(x => x === t).length; return f ? Math.log(1 + (P.length - df[t] + .5) / (df[t] + .5)) * f * 2.2 / (f + 1.2 * (.25 + .75 * d.length / avg)) : 0; }));
   const draw = () => {
-    const q = tok($('q').value), R = P.map((p, i) => ({ p, s: score(q, D[i]) })), hit = q.length ? R.filter(x => x.s > 0).sort((a, b) => b.s - a.s) : R, mx = Math.max(...hit.map(x => x.s), 1e-9);
-    $('list').innerHTML = hit.map(({ p, s }) => `<li><time>${p[0]}</time><div><a href="${p[4]}">${p[1]}</a><p>${p[2].replace('Sardar Hamidian', '<b>Sardar Hamidian</b>')}</p></div><span class="s">${q.length ? s.toFixed(2) + `<i style="width:${s / mx * 100}%"></i>` : p[3]}</span></li>`).join('') || '<li class="none">Nothing matches. Try “ranking”, “cold start” or “rumor”.</li>';
+    const q = tok($('q').value), R = P.map((p, i) => ({ p, s: score(q, D[i]) })), hit = q.length ? R.filter(x => x.s > 0).sort((a, b) => b.s - a.s) : R;
+    $('list').innerHTML = hit.map(({ p, s }) => `<li><time>${p[0]}</time><div><a href="${p[4]}">${p[1]}</a><p>${p[2]}. <em>${p[3]}</em>.${q.length ? ` <span class="s">score ${s.toFixed(2)}</span>` : ''}</p></div></li>`).join('') || '<li>No match.</li>';
   };
-  $('chips').innerHTML = ['cold start', 'ranking', 'LLMs', 'rumor'].map(c => `<button type="button">${c}</button>`).join('') + '<button type="button" data-all>Show all by date</button>';
-  $('chips').onclick = e => { const b = e.target.closest('button'); if (b) { $('q').value = 'all' in b.dataset ? '' : b.textContent; draw(); } };
   $('q').oninput = draw; draw();
 }
 }

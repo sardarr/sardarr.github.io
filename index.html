@@ -4,116 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sardar Hamidian</title>
-<meta name="description" content="Sardar Hamidian, machine learning scientist: recommendation, multi-armed bandits, off-policy evaluation and learning to rank.">
-<meta name="theme-color" content="#0b0716">
+<meta name="description" content="Sardar Hamidian teaches machine learning at Carnegie Mellon University and works on personalization and recommendation.">
 <meta property="og:title" content="Sardar Hamidian">
-<meta property="og:description" content="Machine learning scientist. Recommendation, bandits, off-policy evaluation, learning to rank.">
-<meta property="og:type" content="website">
+<meta property="og:description" content="Sardar Hamidian teaches machine learning at Carnegie Mellon University and works on personalization and recommendation.">
 <meta property="og:image" content="https://sardarr.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0716'/%3E%3Cpath d='M2 26C10 26 11 6 16 6s6 20 14 20' fill='none' stroke='%23fe9f6d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M1 26C10 26 11 5 16 5s6 21 15 21' fill='none' stroke='%23111' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Chivo+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="hero" id="top">
-  <nav aria-label="Main">
-    <a href="#work">Work</a><a href="#lab">Lab</a><a href="#papers">Papers</a><a href="https://github.com/sardarr">GitHub</a>
-  </nav>
-  <div class="intro">
-    <h1>Sardar Hamidian</h1>
-    <p>I build systems that decide what to show next, and the math that tells you whether they decided well.</p>
-  </div>
-  <canvas id="ridge" role="img" aria-label="Animated ridgeline plot of a Thompson sampling policy's beliefs about five drifting reward rates"></canvas>
-  <div class="caption">
-    <p><b>This is running, not a video.</b> A discounted Thompson sampler is choosing among five arms whose reward rates drift. Each line is its belief after 12 more pulls, newest in front. Ticks mark the true rates it can't see.</p>
-    <div class="ctl">
-      <button id="shock">Shuffle the true rates</button><button id="pause" class="quiet">Pause</button>
-      <output id="stat"></output>
-    </div>
-  </div>
+<header>
+  <h1>Sardar Hamidian</h1>
+  <nav aria-label="Main"><a href="./" aria-current="page">Teaching</a> <a href="experience.html">Experience</a> <a href="research.html">Research</a> <a href="https://github.com/sardarr">GitHub</a></nav>
+  <p class="who">I teach machine learning at Carnegie Mellon University, where I am an adjunct professor. I am also a Senior Principal Machine Learning Scientist at Comcast, working on personalization and recommendation.</p>
 </header>
 
-<main id="main">
-<section id="work" class="work">
-  <h2>I work on what gets recommended, and why.</h2>
-  <div class="two">
-    <article>
-      <h3>Comcast</h3>
-      <p class="role">Senior Principal Machine Learning Scientist</p>
-      <p>About six years working on personalization and recommendation systems.</p>
-    </article>
-    <article>
-      <h3>Carnegie Mellon University</h3>
-      <p class="role">Adjunct Professor</p>
-    </article>
+<figure class="wide">
+  <canvas id="ridge" role="img" aria-label="Stacked line plot of a bandit policy's beliefs about five reward rates, updating live"></canvas>
+  <figcaption><b>Figure 1.</b> Thompson sampling on five arms whose reward rates drift, running now. Each line is the sum of the five Beta posteriors after 12 more pulls, with the newest at the front. Ticks are the true rates, and the best one is red. <span id="stat"></span> <button id="shock">Shuffle the rates</button> <button id="pause">Pause</button></figcaption>
+</figure>
+
+<main>
+<section id="teaching">
+  <h2>Teaching</h2>
+  <div class="body">
+    <h3>Introduction to Machine Learning</h3>
+    <p class="meta">Carnegie Mellon University</p>
+    <p>A first course for master’s students from mixed backgrounds. Lectures come with notebooks, and most ideas are worked by hand with small numbers before any library is used.</p>
+    <ul class="topics">
+      <li>Supervised learning and linear models</li>
+      <li>Estimation: maximum likelihood and MAP</li>
+      <li>Neural networks and backpropagation</li>
+      <li>Reinforcement learning</li>
+      <li>Embeddings, attention and transformers</li>
+      <li>Unsupervised learning</li>
+      <li>Ensembles</li>
+      <li>Language models, from training to product</li>
+      <li>AI agents</li>
+    </ul>
+    <figure>
+      <svg id="grid" viewBox="0 0 640 482" role="img" aria-label="Four by three gridworld with state values and best actions"></svg>
+      <figcaption><b>Figure 2.</b> The gridworld from my reinforcement learning lecture. The goal pays +10, the pit −10 and every other move −1, with <i>γ</i> = 0.9. Numbers are <i>V</i>(<i>s</i>) after <span id="sweeps"></span>, and arrows are the greedy action. With slip, the agent sometimes slides sideways. Raise it and watch the route near the pit change.
+        <div class="ctl"><button id="sweep">One sweep</button> <button id="solve">Run to convergence</button> <button id="zero">Reset to zero</button></div>
+        <label for="slip">Slip probability <output id="slipo"></output></label><input type="range" id="slip" min="0" max="80" step="5" value="20">
+      </figcaption>
+    </figure>
   </div>
-  <dl class="topics">
-    <div><dt>Off-policy evaluation</dt><dd class="eq">V̂ = 𝔼<sub>log</sub>[ π(a|x) / μ(a|x) · r ]</dd><dd>Estimating how a new policy would do, using only logs from the old one.</dd></div>
-    <div><dt>Multi-armed bandits</dt><dd class="eq">θ̃<sub>a</sub> ~ Beta(α<sub>a</sub>, β<sub>a</sub>),  play argmax θ̃</dd><dd>Learning what works while paying as little as possible to find out.</dd></div>
-    <div><dt>Learning to rank</dt><dd class="eq">nDCG = Σ (2<sup>rel</sup>−1) / log₂(i+1) ÷ ideal</dd><dd>Getting the order right, where the top few positions carry most of the value.</dd></div>
-  </dl>
 </section>
 
-<section id="lab" class="lab">
-  <h2>The lab</h2>
-  <p class="lead">Three small experiments on synthetic data, computed in your browser. Move something and it reruns.</p>
-
-  <article class="exp" id="race">
-    <div class="side">
-      <h3>Exploration has a price. Policies pay it differently.</h3>
-      <p>Four policies face the same five arms for 1,000 pulls. The chart shows cumulative regret averaged over 60 runs, so lower is better.</p>
-      <label for="gap">Best arm's advantage <output id="gapo"></output></label>
-      <input type="range" id="gap" min="2" max="30" value="12">
-      <label for="eps">ε for ε-greedy <output id="epso"></output></label>
-      <input type="range" id="eps" min="0" max="50" value="10">
-      <button id="rerun">New random seed</button>
-    </div>
-    <div class="fig"><svg id="racef" role="img" aria-label="Cumulative regret for four bandit policies"></svg></div>
-  </article>
-
-  <article class="exp" id="ope">
-    <div class="side">
-      <h3>The further you stray from the logs, the less they can tell you.</h3>
-      <p>Each dot is one estimate of the new policy's value from a fresh log. The vertical line is the truth. Pull the policies apart and watch the importance weights blow up.</p>
-      <label for="div">Distance from logging policy <output id="divo"></output></label>
-      <input type="range" id="div" min="0" max="100" value="55">
-      <label for="logn">Logged interactions <output id="logno"></output></label>
-      <input type="range" id="logn" min="1" max="6" value="3">
-      <p class="read"><b id="ess"></b> of the log is effectively usable <span>(effective sample size)</span></p>
-    </div>
-    <div class="fig"><svg id="opef" role="img" aria-label="Spread of four off-policy estimators around the true value"></svg></div>
-  </article>
-
-  <article class="exp" id="ltr">
-    <div class="side">
-      <h3>Mistakes at the top cost the most.</h3>
-      <p>Reorder the results by hand, or let the greedy step make the single swap that raises nDCG the most, the quantity LambdaRank weights its gradients by.</p>
-      <p class="read"><b id="ndcg"></b> nDCG@6</p>
-      <button id="step">Make the best swap</button><button id="mix" class="quiet">Scramble</button>
-      <p id="stepo" class="note" aria-live="polite"></p>
-    </div>
-    <ol class="fig ranks" id="ranks"></ol>
-  </article>
-</section>
-
-<section id="papers" class="papers">
-  <h2>Papers</h2>
-  <label for="q">Search them. Results are ranked live with BM25, scores included.</label>
-  <input id="q" type="search" placeholder="cold start users" autocomplete="off">
-  <div class="chips" id="chips"></div>
-  <ol id="list"></ol>
+<section>
+  <h2>Elsewhere</h2>
+  <div class="body">
+    <p><a href="experience.html">Experience</a> covers my work and projects. <a href="research.html">Research</a> covers what I study, what I work with, and my papers.</p>
+  </div>
 </section>
 </main>
-
-<footer>
-  <p class="big">argmax<sub>θ</sub> curiosity</p>
-  <p><a href="https://github.com/sardarr">GitHub</a><a href="https://dblp.org/pid/185/6506.html">DBLP</a><a href="https://aclanthology.org/people/sardar-hamidian/unverified/">ACL Anthology</a></p>
-  <p class="note">A personal site. Views are my own and not those of my employers. All demos use synthetic data.</p>
-</footer>
+<footer>The figures use synthetic data and are computed in your browser. Opinions here are mine, not my employers’.</footer>
 <script src="app.js"></script>
 </body>
 </html>

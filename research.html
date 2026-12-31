@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research, Sardar Hamidian</title>
+<meta name="description" content="Research areas, skills and papers of Sardar Hamidian: bandits, off-policy evaluation, learning to rank, recommendation and language.">
+<meta property="og:title" content="Research, Sardar Hamidian">
+<meta property="og:description" content="Research areas, skills and papers of Sardar Hamidian: bandits, off-policy evaluation, learning to rank, recommendation and language.">
+<meta property="og:image" content="https://sardarr.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M1 26C10 26 11 5 16 5s6 21 15 21' fill='none' stroke='%23111' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p class="name"><a href="./">Sardar Hamidian</a></p>
+  <nav aria-label="Main"><a href="./">Teaching</a> <a href="experience.html">Experience</a> <a href="research.html" aria-current="page">Research</a> <a href="https://github.com/sardarr">GitHub</a></nav>
+</header>
+
+<main>
+<h1 class="page">Research and skills</h1>
+<section id="research">
+  <h2>Areas</h2>
+  <div class="body">
+    <p>I work on recommender systems: how to choose what to show, how to learn from what people do with it, and how to tell whether a new policy is better before it ships. Earlier work was in natural language processing, mostly on rumors and belief in social media.</p>
+
+    <h3>Multi-armed bandits</h3>
+    <p>A recommender only sees feedback on what it shows, so it has to spend some of its traffic finding out. The cost of that is regret:</p>
+    <p class="eq"><i>R</i><sub><i>T</i></sub> = <span class="big">∑</span><sub><i>t</i> ≤ <i>T</i></sub> ( <i>μ</i><sup>★</sup> − <i>μ</i><sub><i>A<sub>t</sub></i></sub> )</p>
+    <figure id="race">
+      <svg id="racef" role="img" aria-label="Cumulative regret of four bandit policies"></svg>
+      <figcaption><b>Figure 1.</b> Cumulative regret over 1,000 pulls on five Bernoulli arms, averaged over 60 runs. Lower is better.
+        <label for="gap">Gap between the best arm and the next <output id="gapo"></output></label><input type="range" id="gap" min="2" max="30" value="12">
+        <label for="eps"><span><i>ε</i> for <i>ε</i>-greedy</span> <output id="epso"></output></label><input type="range" id="eps" min="0" max="50" value="10">
+        <div class="ctl"><button id="rerun">New seed</button></div>
+      </figcaption>
+    </figure>
+
+    <h3>Off-policy evaluation</h3>
+    <p>Estimating the value of a new policy <i>π</i> from logs collected by an old one, <i>μ</i>. Inverse propensity scoring reweights each logged reward:</p>
+    <p class="eq"><i>V̂</i>(<i>π</i>) = <span class="frac"><span>1</span><span><i>n</i></span></span> <span class="big">∑</span><sub><i>i</i></sub> <span class="frac"><span><i>π</i>(<i>a<sub>i</sub></i> | <i>x<sub>i</sub></i>)</span><span><i>μ</i>(<i>a<sub>i</sub></i> | <i>x<sub>i</sub></i>)</span></span> <i>r<sub>i</sub></i></p>
+    <figure>
+      <svg id="opef" role="img" aria-label="Spread of four off-policy estimators around the true value"></svg>
+      <figcaption><b>Figure 2.</b> Each dot is one estimate from a fresh synthetic log, and the red line is the true value. As the policies move apart the weights grow and the effective sample size falls, here to <b id="ess"></b> of the log.
+        <label for="div">Distance between the policies <output id="divo"></output></label><input type="range" id="div" min="0" max="100" value="55">
+        <label for="logn">Logged interactions <output id="logno"></output></label><input type="range" id="logn" min="1" max="6" value="3">
+      </figcaption>
+    </figure>
+
+    <h3>Learning to rank</h3>
+    <p>Ordering results so that the most relevant come first, which is usually scored with a position discount:</p>
+    <p class="eq">DCG = <span class="big">∑</span><sub><i>i</i></sub> <span class="frac"><span>2<sup><i>rel<sub>i</sub></i></sup> − 1</span><span>log<sub>2</sub>(<i>i</i> + 1)</span></span></p>
+    <figure>
+      <ol id="ranks"></ol>
+      <figcaption><b>Figure 3.</b> Six search results with graded relevance, scored at nDCG@6 = <b id="ndcg"></b>. Move them yourself, or apply the single swap that gains the most, which is the quantity LambdaRank uses to weight its gradients. <span id="stepo" aria-live="polite"></span>
+        <div class="ctl"><button id="step">Best swap</button> <button id="mix">Scramble</button></div>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="body">
+    <dl class="rows">
+      <dt>Recommendation</dt><dd>Personalization, collaborative filtering, cold start, multi-objective ranking, knowledge graphs</dd>
+      <dt>Search and ranking</dt><dd>Learning to rank, reranking, merging results across indices, ranking metrics</dd>
+      <dt>Decisions and evaluation</dt><dd>Multi-armed bandits, off-policy evaluation, reinforcement learning, simulation, A/B testing</dd>
+      <dt>Language</dt><dd>Large language models, embeddings, contrastive learning, sequence labeling, text classification, active learning</dd>
+      <dt>Machine learning</dt><dd>Deep learning, transformers, ensembles, probabilistic models, unsupervised learning</dd>
+      <dt>Building</dt><dd>Python, PyTorch, MLflow, Optuna, experiment pipelines, taking models to production</dd>
+      <dt>Teaching</dt><dd>Course design, lectures, notebooks, interactive explanations</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="papers">
+  <h2>Papers</h2>
+  <div class="body">
+    <label for="q">Search the list. Results are ranked with BM25.</label>
+    <input id="q" type="search" placeholder="cold start" autocomplete="off">
+    <ol id="list"></ol>
+    <p class="meta">Also on <a href="https://dblp.org/pid/185/6506.html">DBLP</a> and the <a href="https://aclanthology.org/people/sardar-hamidian/unverified/">ACL Anthology</a>.</p>
+  </div>
+</section>
+</main>
+<footer>The figures use synthetic data and are computed in your browser. Opinions here are mine, not my employers’.</footer>
+<script src="app.js"></script>
+</body>
+</html>
