@@ -32,12 +32,10 @@ const cv = document.getElementById('globe'), g = cv.getContext('2d');
   for (let c = 0; c < C; c++) { const z = 1 - (2 * c + 1) / C, a = c * 2.399963, s = Math.sqrt(1 - z * z); mid.set([s * Math.cos(a), s * Math.sin(a), z], c * 3); }
   const dot = (a, i, q) => a[i * 3] * q[0] + a[i * 3 + 1] * q[1] + a[i * 3 + 2] * q[2];
   for (let i = 0; i < N; i++) { const p = to.subarray(i * 3, i * 3 + 3); let b = 0, m = -2; for (let c = 0; c < C; c++) { const s = dot(mid, c, p); if (s > m) { m = s; b = c; } } lists[b].push(i); }
-  let scored = 0;
   const search = q => {
     const near = []; for (let c = 0; c < C; c++) near.push([dot(mid, c, q), c]);
     near.sort((a, b) => b[0] - a[0]);
     const found = []; for (let p = 0; p < PROBE; p++) for (const i of lists[near[p][1]]) found.push([dot(to, i, q), i]);
-    scored = found.length;
     return found.sort((a, b) => b[0] - a[0]).slice(0, K);
   };
 
@@ -47,7 +45,7 @@ const cv = document.getElementById('globe'), g = cv.getContext('2d');
   const ease = t => t * t * t * (t * (6 * t - 15) + 10);
 
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W = 1, H = 1, D = 1, spin = .6, last = 0, seen = true, ptr = null, q = null, born = 0, spent = 0, runs = 0, told = 0, step = 1, cost = 0;
+  let W = 1, H = 1, D = 1, spin = .6, last = 0, seen = true, ptr = null, q = null, born = 0, step = 1, cost = 0;
   const radius = () => Math.min(W, H) * .5 / 1.14;
   const size = () => { D = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * D; cv.height = H * D; g.setTransform(D, 0, 0, D, 0, 0); if (still) requestAnimationFrame(frame); };
   // columns of the rotation: turn about the vertical axis, then tilt
@@ -79,12 +77,11 @@ const cv = document.getElementById('globe'), g = cv.getContext('2d');
     const unitSize = Math.max(.8, rad / 330);
     for (let l = 0; l < DEPTH; l++) { const w = unitSize * (.85 + .8 * l / DEPTH), a = layer[l], n = count[l] * 2; g.fillStyle = ink[l]; for (let i = 0; i < n; i += 2) g.fillRect(a[i], a[i + 1], w, w); }
     if (age > 0) {
-      const t = performance.now(), hit = search(q); spent += performance.now() - t; runs++;
+      const hit = search(q);
       const dotSize = Math.max(1.1, rad / 190), tip = flat(q.map(x => x * 1.24)), at = hit.map(([, i]) => flat(to.subarray(i * 3, i * 3 + 3)));
       g.strokeStyle = g.fillStyle = '#ab1727'; g.lineWidth = .7; g.globalAlpha = .34 * age;
       g.beginPath(); at.forEach(p => { g.moveTo(tip[0], tip[1]); g.lineTo(p[0], p[1]); }); g.stroke();
       g.globalAlpha = age; g.beginPath(); at.forEach(p => { g.moveTo(p[0] + dotSize, p[1]); g.arc(p[0], p[1], dotSize, 0, 7); }); g.moveTo(tip[0] + dotSize * 3, tip[1]); g.arc(tip[0], tip[1], dotSize * 3, 0, 7); g.fill(); g.globalAlpha = 1;
-      if (now - told > 900 && runs > 20 || still) { const e = spent / runs; document.getElementById('found').textContent = `The nearest 250 of 20,000 points, found by scoring ${scored.toLocaleString('en-US')}` + (e > .005 ? ` in ${e.toFixed(2)} ms.` : '.'); told = now; spent = runs = 0; }
     }
     // a slow device draws every other point; the search still covers all of them
     cost += (performance.now() - began - cost) * .05; if (cost > 13) step = 2;

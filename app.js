@@ -1,98 +1,7 @@
 'use strict';
 {
 const $ = id => document.getElementById(id);
-const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-const normal = r => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
-// Marsaglia-Tsang gamma sampler, valid for shape >= 1
-const gamma = (k, r) => { const d = k - 1 / 3, c = 1 / Math.sqrt(9 * d); for (;;) { const x = normal(r), v = (1 + c * x) ** 3; if (v > 0 && Math.log(1 - r()) < .5 * x * x + d - d * v + d * Math.log(v)) return d * v; } };
-const beta = (a, b, r) => { const x = gamma(a, r); return x / (x + gamma(b, r)); };
-const argmax = a => a.reduce((m, v, i) => v > a[m] ? i : m, 0);
 const sum = a => a.reduce((x, y) => x + y, 0);
-const onSize = (el, f) => new ResizeObserver(f).observe(el);
-const DASH = ['', '9 5', '2 4', ''], INK = ['#ab1727', '#111', '#111', '#999'];
-
-// Regret race
-if ($('racef')) {
-  const T = 1000, RUNS = 60, K = 5, names = ['Thompson', 'UCB1', 'ε-greedy', 'Random'];
-  let seed = 7, curves = [];
-  const run = () => {
-    const gap = $('gap').value / 100, eps = $('eps').value / 100, r = rng(seed);
-    $('gapo').textContent = gap.toFixed(2); $('epso').textContent = eps.toFixed(2);
-    curves = names.map(() => new Float64Array(T));
-    for (let q = 0; q < RUNS; q++) {
-      const p = Array.from({ length: K }, () => .2 + .2 * r()), b = r() * K | 0; p[b] = 0; p[b] = Math.max(...p) + gap;
-      names.forEach((_, m) => {
-        const n = Array(K).fill(0), w = Array(K).fill(0); let reg = 0;
-        for (let t = 0; t < T; t++) {
-          let a;
-          if (m === 0) a = argmax(n.map((c, i) => beta(1 + w[i], 1 + c - w[i], r)));
-          else if (m === 3 || (m === 2 && r() < eps)) a = r() * K | 0;
-          else if (t < K) a = t;
-          else a = argmax(n.map((c, i) => c ? w[i] / c + (m === 1 ? Math.sqrt(2 * Math.log(t) / c) : 0) : 1e9));
-          n[a]++; if (r() < p[a]) w[a]++;
-          reg += p[b] - p[a]; curves[m][t] += reg / RUNS;
-        }
-      });
-    }
-    draw();
-  };
-  const draw = () => {
-    const s = $('racef'), W = s.clientWidth, H = s.clientHeight, L = 44, R = 104, B = 40, top = 16;
-    if (!curves.length || !W) return;
-    const mx = Math.max(...curves.map(c => c[T - 1])) * 1.05, X = t => L + t / T * (W - L - R), Y = v => H - B - v / mx * (H - B - top);
-    const step = [1, 2, 5, 10, 20, 50, 100, 200].find(q => mx / q <= 5) || 200;
-    let o = ''; for (let v = 0; v <= mx; v += step) o += `<path d="M${L} ${Y(v)}H${W - R}" stroke="#ddd"/><text x="${L - 8}" y="${Y(v) + 5}" text-anchor="end">${v}</text>`;
-    o += `<text x="${L}" y="${H - 10}">0</text><text x="${W - R}" y="${H - 10}" text-anchor="end">1,000 pulls</text>`;
-    const lab = curves.map((c, i) => ({ i, y: Y(c[T - 1]) })).sort((a, b) => a.y - b.y);
-    lab.forEach((l, i) => { if (i) l.y = Math.max(l.y, lab[i - 1].y + 18); });
-    const over = lab[3].y - (H - B); if (over > 0) for (let i = 3, lim = H - B; i >= 0; i--, lim -= 18) lab[i].y = Math.min(lab[i].y, lim);
-    curves.forEach((c, i) => { let d = ''; for (let t = 0; t < T; t += 8) d += `${t ? 'L' : 'M'}${X(t).toFixed(1)} ${Y(c[t]).toFixed(1)}`; o += `<path d="${d}L${X(T)} ${Y(c[T - 1])}" fill="none" stroke="${INK[i]}" stroke-width="${i ? 1.8 : 2.6}" stroke-dasharray="${DASH[i]}"/>`; });
-    lab.forEach(l => o += `<text x="${W - R + 10}" y="${l.y + 5}" style="fill:${l.i ? '#111' : INK[0]}">${names[l.i]}</text>`);
-    s.innerHTML = o;
-  };
-  $('gap').oninput = $('eps').oninput = run; $('rerun').onclick = () => { seed = Math.random() * 1e9 | 0; run(); };
-  onSize($('racef'), draw); run();
-}
-
-// Off-policy evaluation
-if ($('opef')) {
-  const C = 4, K = 6, REPS = 110, names = ['Direct', 'IPS', 'SNIPS', 'Doubly robust'], r0 = rng(21);
-  const mat = f => Array.from({ length: C }, () => Array.from({ length: K }, f));
-  const q = mat(() => .1 + .7 * r0()), qh = q.map(v => v.map(x => Math.min(.95, Math.max(.02, .55 * x + .1 + .1 * r0())))), s0 = mat(() => 1.6 * normal(r0));
-  const soft = v => { const e = v.map(Math.exp), s = sum(e); return e.map(x => x / s); };
-  const mu = s0.map(soft);
-  let res = null;
-  const run = () => {
-    const d = $('div').value / 100, n = [50, 100, 200, 500, 1000, 2000][$('logn').value - 1], r = rng(5);
-    $('divo').textContent = d.toFixed(2); $('logno').textContent = n.toLocaleString('en-US');
-    const pi = s0.map((v, c) => soft(v.map((s, a) => (1 - d) * s + d * (9 * q[c][a] - .9 * s))));
-    const V = sum(pi.map((p, c) => sum(p.map((x, a) => x * q[c][a])))) / C, dm = pi.map((p, c) => sum(p.map((x, a) => x * qh[c][a])));
-    const est = names.map(() => []); let ess = 0;
-    for (let k = 0; k < REPS; k++) {
-      let sw = 0, sw2 = 0, swr = 0, sd = 0, sr = 0;
-      for (let i = 0; i < n; i++) {
-        const c = r() * C | 0; let u = r(), a = 0; while (a < K - 1 && (u -= mu[c][a]) > 0) a++;
-        const y = r() < q[c][a] ? 1 : 0, w = pi[c][a] / mu[c][a];
-        sw += w; sw2 += w * w; swr += w * y; sd += dm[c]; sr += dm[c] + w * (y - qh[c][a]);
-      }
-      est[0].push(sd / n); est[1].push(swr / n); est[2].push(swr / sw); est[3].push(sr / n); ess += sw * sw / sw2 / n / REPS;
-    }
-    $('ess').textContent = `${Math.round(ess * 100)}%`; res = { V, est }; draw();
-  };
-  const draw = () => {
-    const s = $('opef'), W = s.clientWidth, H = s.clientHeight; if (!res || !W) return;
-    const { V, est } = res, B = 40, lane = (H - B - 26) / 4, X = v => 12 + Math.max(0, Math.min(1, (v - V + .6) / 1.2)) * (W - 24), r = rng(3);
-    let o = `<path d="M${X(V)} 24V${H - B}" stroke="#ab1727" stroke-width="2"/><text x="${X(V)}" y="15" text-anchor="middle" style="fill:#ab1727">true value ${V.toFixed(2)}</text>`;
-    est.forEach((e, i) => {
-      const y = 26 + lane * (i + .62), rmse = Math.sqrt(sum(e.map(v => (v - V) ** 2)) / e.length);
-      o += `<text x="12" y="${y - lane * .34}">${names[i]}</text><text x="${W - 12}" y="${y - lane * .34}" text-anchor="end">RMSE ${rmse.toFixed(3)}</text>`;
-      e.forEach(v => o += `<circle cx="${X(v).toFixed(1)}" cy="${(y + (r() - .5) * lane * .42).toFixed(1)}" r="3.2" fill="#111" fill-opacity=".38"/>`);
-    });
-    o += `<text x="12" y="${H - 10}">0.6 too low</text><text x="${W - 12}" y="${H - 10}" text-anchor="end">0.6 too high</text>`;
-    s.innerHTML = o;
-  };
-  $('div').oninput = $('logn').oninput = run; onSize($('opef'), draw); run();
-}
 
 // Learning to rank
 if ($('ranks')) {
@@ -123,7 +32,7 @@ if ($('list')) {
   const score = (q, d) => sum(q.map(t => { const f = d.filter(x => x === t).length; return f ? Math.log(1 + (P.length - df[t] + .5) / (df[t] + .5)) * f * 2.2 / (f + 1.2 * (.25 + .75 * d.length / avg)) : 0; }));
   const draw = () => {
     const q = tok($('q').value), R = P.map((p, i) => ({ p, s: score(q, D[i]) })), hit = q.length ? R.filter(x => x.s > 0).sort((a, b) => b.s - a.s) : R;
-    $('list').innerHTML = hit.map(({ p, s }) => `<li><time>${p[0]}</time><div><a href="${p[4]}">${p[1]}</a><p>${p[2]}. <em>${p[3]}</em>.${q.length ? ` <span class="s">score ${s.toFixed(2)}</span>` : ''}</p></div></li>`).join('') || '<li>No match.</li>';
+    $('list').innerHTML = hit.map(({ p }) => `<li><time>${p[0]}</time><div><a href="${p[4]}">${p[1]}</a><p>${p[2]}. <em>${p[3]}</em>.</p></div></li>`).join('') || `<li class="none">No paper matches. Clear the search to see all ${P.length}.</li>`;
   };
   $('q').oninput = draw; draw();
 }

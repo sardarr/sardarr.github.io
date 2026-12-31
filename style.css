@@ -23,15 +23,15 @@ section{margin-top:52px}h1.page+section,.top+section{margin-top:24px}
 
 figcaption{font-size:17px;line-height:1.42;color:#444}
 .body>figure{max-width:900px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px 34px;align-items:center;margin-top:24px}
-.body svg{display:block;width:100%}#racef,#opef{height:clamp(320px,32vw,390px)}
+.body svg{display:block;width:100%}
 svg text{font:15px "Libertinus Serif",Georgia,serif;fill:var(--ink)}
 .eq{font:23px "Libertinus Math","Libertinus Serif",serif;margin:12px 0 0 1.6em;white-space:nowrap;overflow-x:auto;padding-block:6px}
 .eq .big{font-size:1.5em;line-height:1;vertical-align:-.16em}
 .frac{display:inline-grid;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.35;margin-inline:.15em}.frac>span:first-child{border-bottom:1px solid;padding-inline:.3em}
-button{font:inherit;font-size:17px;line-height:1.2;color:var(--ink);background:#f3f3f3;border:1px solid #999;border-radius:3px;padding:6px 11px;min-height:36px;cursor:pointer;margin:7px 4px 0 0}
+button{font:inherit;font-size:17px;line-height:1.2;color:var(--ink);background:#f3f3f3;border:1px solid #999;border-radius:3px;padding:6px 14px;min-height:44px;cursor:pointer;margin:7px 4px 0 0}
 button:hover{background:#e6e6e6}button:disabled{color:#999;border-color:#ccc;cursor:default}
 label{display:flex;justify-content:space-between;gap:10px;margin-top:12px}output{font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;height:30px;margin:0;accent-color:var(--link);cursor:pointer}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--link);cursor:pointer}
 
 .weeks{columns:2;column-gap:40px;margin:8px 0 0;padding-left:1.1em}.weeks li{break-inside:avoid;padding-bottom:4px;line-height:1.35}
 .rows{display:grid;grid-template-columns:200px minmax(0,1fr);gap:9px 24px;margin:18px 0 0}.body>.rows{max-width:860px}.rows dt,.rows dd{margin:0;line-height:1.4}
@@ -47,7 +47,7 @@ input[type=range]{width:100%;height:30px;margin:0;accent-color:var(--link);curso
 #q{width:min(100%,22em);font:inherit;padding:6px 9px;border:1px solid #999;border-radius:3px;background:#fff;color:inherit}
 #list{list-style:none;padding:0;margin:20px 0}#papers .body>*{max-width:860px}
 #list li{display:grid;grid-template-columns:3.2em minmax(0,1fr);padding:0 0 15px;line-height:1.35}
-#list time{color:var(--grey)}#list p{color:#444}#list .s{color:var(--red)}
+#list time{color:var(--grey)}#list p{color:#444}#list .none{display:block}.jump{margin-top:8px}.jump+section{margin-top:28px}
 
 #system .body>*{max-width:1000px}
 #stages{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:18px}
@@ -61,8 +61,9 @@ pre{margin:0;overflow-x:auto;font:14px/1.55 Menlo,Consolas,"DejaVu Sans Mono",mo
 footer{margin-top:64px;padding-bottom:40px;font-size:17px;color:var(--grey)}
 @media(max-width:960px){
  .hero{display:block;min-height:0;margin-top:14px}.me{width:auto}.sky{position:static;margin-top:20px}#globe{height:auto;aspect-ratio:1;max-width:560px;margin:0 auto}
- .body>figure,#panel{grid-template-columns:minmax(0,1fr)}.src{grid-column:1;grid-row:auto}.top{display:flex;justify-content:space-between;align-items:end}.top img{position:static;width:150px}
+ .body>figure,#panel{grid-template-columns:minmax(0,1fr)}.src{grid-column:1;grid-row:auto;order:3}.top{display:flex;justify-content:space-between;align-items:end}.top img{position:static;width:150px}
 }
+@media(min-width:700px) and (max-width:960px){.hero{display:flex;gap:20px;align-items:center}.me{flex:0 0 310px}.sky{flex:1;margin:0}}
 @media(max-width:600px){
  body{font-size:19px}header,main,footer,.hero{width:calc(100% - 36px)}nav{gap:0 16px}h1{font-size:36px}.face{width:170px}.top img{width:130px}
  .weeks{columns:1}.rows,.rows.areas{grid-template-columns:minmax(0,1fr);gap:0}.rows dd{margin-bottom:12px}.eq{margin-left:0;font-size:21px}pre{font-size:12.5px}

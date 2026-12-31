@@ -147,7 +147,7 @@ const paint = f => esc(f.toString()).replace(/(\/\/[^\n]*)|\b(function|const|let
 const tabs = [...document.querySelectorAll('#stages button')];
 const show = () => {
   const s = stages[open], v = s.view(state[open]);
-  $('plot').innerHTML = v.svg; $('knobo').textContent = v.out;
+  $('plot').innerHTML = v.svg; $('knobo').textContent = v.out; $('knob').setAttribute('aria-valuetext', v.out);
   $('facts').innerHTML = v.rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
   tabs[open].querySelector('small').textContent = us(v.t);
 };
@@ -171,7 +171,7 @@ const start = () => {
   let wait; $('knob').oninput = e => { state[open] = +e.target.value; cancelAnimationFrame(wait); wait = requestAnimationFrame(show); };
   pick(0); $('system').classList.add('ready');
 };
-// wait for the globe's opening to finish, unless the reader gets here first
-setTimeout(start, 4800);
+// let the page draw first, unless the reader gets here sooner
+setTimeout(start, 600);
 new IntersectionObserver(e => { if (e[0].isIntersecting) start(); }, { rootMargin: '-120px' }).observe($('system'));
 }
