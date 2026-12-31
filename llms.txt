@@ -9,6 +9,14 @@
 - Skills: Python, PyTorch, Hugging Face, PySpark, MLflow, AWS, Google Cloud, LLM fine-tuning, distillation, retrieval-augmented generation, multi-agent systems, semantic and vector search, multi-objective ranking, A/B testing, taking models to production, technical leadership and mentoring
 - Teaching topics: machine learning fundamentals, deep learning, pretraining, fine-tuning and in-context learning, reinforcement learning, agentic AI, ML design, recommendation and ranking, search, natural language processing
 
+## About, in their own words
+
+I’m Sardar Hamidian. I have a PhD in computer science, and I’ve spent most of my career building AI and machine learning for large-scale products.
+
+What I enjoy most is finding real problems that technology can solve. I look for them everywhere. When something isn’t working, the engineer in me wants to know why, and what it would take to fix it.
+
+I like to stay with a problem the whole way, from the first question through the research to a system people rely on, and to help other scientists and engineers grow along the way. The problems are getting bigger, but so is the toolbox. That’s what makes this such a good time to build.
+
 ## Pages
 
 - [Home](https://sardarhamidian.com/): who Sardar Hamidian is, and teaching
