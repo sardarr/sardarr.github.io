@@ -115,26 +115,7 @@ if ($('ranks')) {
 
 // Papers: BM25 over titles, venues, authors and topics
 if ($('list')) {
-  const ACL = 'https://aclanthology.org/';
-  const P = [
-    [2026, 'When LLM-Inferred User Context Adds Value in Production Streaming Recommendation', 'Milad Sabouri, Neeraj Sharma, Sardar Hamidian, Shaghayegh Agah', 'arXiv preprint', 'https://arxiv.org/abs/2609.38999', 'large language models personalization'],
-    [2026, 'From Time and Place to Preference: LLM-Driven Geo-Temporal Context in Recommendations', 'Yejin Kim, Shaghayegh Agah, Neeraj Sharma, Mayur Nankani, Maria Peifer, Feifei Peng, H. Howie Huang, Sardar Hamidian', 'SIGIR 2026', 'https://doi.org/10.1145/3805712.3808485', 'large language models recommendation personalization'],
-    [2025, 'Content Moderation in TV Search: Balancing Policy Compliance, Relevance, and User Experience', 'Adeep Hande, Kishorekumar Sundararajan, Sardar Hamidian, Ferhan Ture', 'SIGIR 2025, industry', 'https://doi.org/10.1145/3726302.3731962', 'large language models ranking'],
-    [2025, 'Pareto-Optimal Solution: Optimizing Engagement and Revenue', 'Shaghayegh Agah, Shaun Schaeffer, Maria Peifer, Neeraj Sharma, Ankit Maheshwari, Sardar Hamidian', 'RecSys 2025, industry', 'https://doi.org/10.1145/3705328.3748142', 'multi-objective ranking recommendation'],
-    [2025, 'Simulating Discoverability for Upcoming Content in TV Entertainment Platforms', 'Adeep Hande, Kishorekumar Sundararajan, Yidnekachew Endale, Sardar Hamidian', 'RecSys 2025, industry', 'https://doi.org/10.1145/3705328.3748137', 'search simulation recommendation cold start'],
-    [2025, 'Predicting Movie Hits Before They Happen with LLMs', 'Shaghayegh Agah, Yejin Kim, Neeraj Sharma, Mayur Nankani, Kevin Foley, H. Howie Huang, Sardar Hamidian', 'UMAP 2025, industry', 'https://arxiv.org/abs/2505.02693', 'cold start popularity large language models recommendation'],
-    [2024, 'Improving Content Recommendation: Knowledge Graph-Based Semantic Contrastive Learning for Diversity and Cold-Start Users', 'Yejin Kim, Scott Rome, Kevin Foley, Mayur Nankani, Rimon Melamed, Javier Morales, Abhay K. Yadav, Maria Peifer, Sardar Hamidian, H. Howie Huang', 'LREC-COLING 2024', ACL + '2024.lrec-main.766/', 'personalization'],
-    [2024, 'YSP at SemEval-2024 Task 1: Enhancing Sentence Relatedness Assessment using Siamese Networks', 'Yasamin Aali, Sardar Hamidian, Parsa Farinneya', 'SemEval 2024', ACL + '2024.semeval-1.138/', 'nlp language semantic similarity'],
-    [2022, 'Learning to Rank Instant Search Results with Multiple Indices: A Case Study in Search Aggregation for Entertainment', 'Scott Rome, Sardar Hamidian, Richard Walsh, Kevin Foley, Ferhan Ture', 'SIGIR 2022, industry', 'https://dl.acm.org/doi/10.1145/3477495.3536334', 'ranking personalization'],
-    [2022, 'A Quantitative and Qualitative Analysis of Schizophrenia Language', 'Amal Alqahtani, Efsun Sarioglu Kayi, Sardar Hamidian, Michael Compton, Mona Diab', 'LOUHI 2022', ACL + '2022.louhi-1.20/', 'nlp health'],
-    [2021, 'Active Learning for Rumor Identification on Social Media', 'Parsa Farinneya, Mohammad Mahdi Abdollah Pour, Sardar Hamidian, Mona Diab', 'Findings of EMNLP 2021', ACL + '2021.findings-emnlp.387/', 'nlp misinformation rumour twitter'],
-    [2020, 'Automatically Identifying Political Ads on Facebook: Towards Understanding of Manipulation via User Targeting', 'Or Levi, Sardar Hamidian, Pedram Hosseini', 'MISDOOM 2020', 'https://arxiv.org/abs/2004.09745', 'nlp misinformation social media'],
-    [2019, '3-D Convolutional Neural Networks for Automatic Detection of Pulmonary Nodules in Chest CT', 'Aria Pezeshk, Sardar Hamidian, Nicholas Petrick, Berkman Sahiner', 'IEEE Journal of Biomedical and Health Informatics', 'https://doi.org/10.1109/jbhi.2018.2879449', 'medical imaging computer vision deep learning lung'],
-    [2019, 'GWU NLP at SemEval-2019 Task 7: Hybrid Pipeline for Rumour Veracity and Stance Classification on Social Media', 'Sardar Hamidian, Mona Diab', 'SemEval 2019', ACL + 'S19-2195/', 'nlp misinformation rumor'],
-    [2017, '3D Convolutional Neural Network for Automatic Detection of Lung Nodules in Chest CT', 'Sardar Hamidian, Berkman Sahiner, Nicholas Petrick, Aria Pezeshk', 'SPIE Medical Imaging 2017', 'https://doi.org/10.1117/12.2255795', 'medical imaging computer vision deep learning pulmonary'],
-    [2016, 'Rumor Identification and Belief Investigation on Twitter', 'Sardar Hamidian, Mona Diab', 'WASSA 2016', ACL + 'W16-0403/', 'nlp misinformation rumour social media'],
-    [2015, 'Rumor Detection and Classification for Twitter Data', 'Sardar Hamidian, Mona Diab', 'SOTICS 2015', 'https://arxiv.org/abs/1912.08926', 'nlp misinformation rumour social media']
-  ];
+  const P = [...$('list').children].map(li => [li.querySelector('time').textContent, li.querySelector('a').textContent, li.querySelector('p').firstChild.textContent.replace(/\. $/, ''), li.querySelector('em').textContent, li.querySelector('a').href, li.dataset.k]);
   const stem = w => w.length > 4 ? w.replace(/(ations?|ings?|ers?|s)$/, '') : w.replace(/s$/, '');
   const tok = s => (s.toLowerCase().match(/[a-z0-9]+/g) || []).map(stem);
   const D = P.map(p => tok([p[1], p[1], p[2], p[3], p[5]].join(' '))), avg = sum(D.map(d => d.length)) / D.length;

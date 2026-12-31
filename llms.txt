@@ -1,0 +1,41 @@
+# Sardar Hamidian
+
+> Sardar Hamidian is an AI and machine learning researcher and engineer at Comcast and an Adjunct Professor at Carnegie Mellon University, working on language models, agentic AI, recommendation, search, NLP and computer vision.
+
+- Adjunct Professor at Carnegie Mellon University, teaching Machine Learning and AI
+- Works on AI and machine learning at Comcast (2017 to present): content discovery, search, recommendation, voice and natural language processing
+- PhD in Computer Science, The George Washington University, 2019. Research on rumor detection and factuality on social media
+- Research areas: natural language processing, computer vision and medical imaging, chatbots and voice assistants, agentic AI, large language models, recommendation and personalization, search and ranking, trustworthy AI and evaluation, AI for health
+- Teaching topics: machine learning fundamentals, deep learning, pretraining, fine-tuning and in-context learning, reinforcement learning, agentic AI, ML design, recommendation and ranking, search, natural language processing
+
+## Pages
+
+- [Home](https://sardarhamidian.com/): who Sardar Hamidian is, and teaching
+- [Experience](https://sardarhamidian.com/experience.html): work, education and projects
+- [Research](https://sardarhamidian.com/research.html): research areas, skills, papers and runnable examples
+
+## Papers
+
+- [When LLM-Inferred User Context Adds Value in Production Streaming Recommendation](https://arxiv.org/abs/2609.38999): arXiv preprint, 2026
+- [From Time and Place to Preference: LLM-Driven Geo-Temporal Context in Recommendations](https://doi.org/10.1145/3805712.3808485): SIGIR 2026, 2026
+- [Content Moderation in TV Search: Balancing Policy Compliance, Relevance, and User Experience](https://doi.org/10.1145/3726302.3731962): SIGIR 2025, industry, 2025
+- [Pareto-Optimal Solution: Optimizing Engagement and Revenue](https://doi.org/10.1145/3705328.3748142): RecSys 2025, industry, 2025
+- [Simulating Discoverability for Upcoming Content in TV Entertainment Platforms](https://doi.org/10.1145/3705328.3748137): RecSys 2025, industry, 2025
+- [Predicting Movie Hits Before They Happen with LLMs](https://arxiv.org/abs/2505.02693): UMAP 2025, industry, 2025
+- [Improving Content Recommendation: Knowledge Graph-Based Semantic Contrastive Learning for Diversity and Cold-Start Users](https://aclanthology.org/2024.lrec-main.766/): LREC-COLING 2024, 2024
+- [YSP at SemEval-2024 Task 1: Enhancing Sentence Relatedness Assessment using Siamese Networks](https://aclanthology.org/2024.semeval-1.138/): SemEval 2024, 2024
+- [Learning to Rank Instant Search Results with Multiple Indices: A Case Study in Search Aggregation for Entertainment](https://dl.acm.org/doi/10.1145/3477495.3536334): SIGIR 2022, industry, 2022
+- [A Quantitative and Qualitative Analysis of Schizophrenia Language](https://aclanthology.org/2022.louhi-1.20/): LOUHI 2022, 2022
+- [Active Learning for Rumor Identification on Social Media](https://aclanthology.org/2021.findings-emnlp.387/): Findings of EMNLP 2021, 2021
+- [Automatically Identifying Political Ads on Facebook: Towards Understanding of Manipulation via User Targeting](https://arxiv.org/abs/2004.09745): MISDOOM 2020, 2020
+- [3-D Convolutional Neural Networks for Automatic Detection of Pulmonary Nodules in Chest CT](https://doi.org/10.1109/jbhi.2018.2879449): IEEE Journal of Biomedical and Health Informatics, 2019
+- [GWU NLP at SemEval-2019 Task 7: Hybrid Pipeline for Rumour Veracity and Stance Classification on Social Media](https://aclanthology.org/S19-2195/): SemEval 2019, 2019
+- [3D Convolutional Neural Network for Automatic Detection of Lung Nodules in Chest CT](https://doi.org/10.1117/12.2255795): SPIE Medical Imaging 2017, 2017
+- [Rumor Identification and Belief Investigation on Twitter](https://aclanthology.org/W16-0403/): WASSA 2016, 2016
+- [Rumor Detection and Classification for Twitter Data](https://arxiv.org/abs/1912.08926): SOTICS 2015, 2015
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/sardarhamidian/)
+- [DBLP](https://dblp.org/pid/185/6506.html)
+- [ACL Anthology](https://aclanthology.org/people/sardar-hamidian/unverified/)
