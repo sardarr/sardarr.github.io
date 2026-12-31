@@ -67,13 +67,6 @@ footer{margin-top:70px;padding:16px 0 44px;border-top:1px solid var(--ink);font-
 .weeks{columns:2;column-gap:44px;margin:22px 0 0;padding-left:1.9em}.weeks li{break-inside:avoid;padding:0 0 8px .3em;line-height:1.35}
 main .wide figcaption{width:100%}
 
-.hero{width:min(1180px,100% - 40px);margin:26px auto 0;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px 60px;align-items:stretch}
-.face{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.role{font-size:22px;margin:12px 0 26px;color:var(--grey)}
-.school{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px 32px;align-items:center;min-height:128px;padding:20px 0;border-top:1px solid var(--ink);text-decoration:none;font-weight:500;line-height:1.4}
-.school img{display:block;width:100%;height:auto}.school.gw{border-bottom:1px solid var(--ink)}.school.gw img{width:auto;height:116px}
-.school:hover span{text-decoration:underline;text-underline-offset:.2em}
-.hero .who{font-size:18px;line-height:1.5;margin-top:22px}
 
 section.full{display:block}.full h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.025em}
 .lead{max-width:40em;margin-top:10px}
@@ -89,9 +82,7 @@ pre{margin:0;overflow-x:auto;font:13px/1.62 "IBM Plex Mono",ui-monospace,Menlo,m
 #facts{margin:0 0 24px}#facts dt{color:var(--grey);font-size:15px}#facts dd{margin:0 0 14px;font-size:25px;font-weight:600;line-height:1.25;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .note{font-size:15px;color:var(--grey);margin-top:10px}
 @media(max-width:1199px){#panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:0}#panel>.src{grid-column:1/-1;grid-row:2;border-left:0;border-top:1px solid #bbb}#say{min-height:0}}
-@media(max-width:1000px){.hero{grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px 32px}.school{grid-template-columns:minmax(0,1fr)}.face{height:auto}}
 @media(max-width:620px){
- .hero{grid-template-columns:minmax(0,1fr);margin-top:16px;gap:20px}.hero>div{display:contents}.hero h1{order:1}.role{order:2;margin:-10px 0 0;font-size:19px}.school{order:3;min-height:0;margin-bottom:-20px;padding:18px 0}.school img{width:min(100%,310px)}.school.gw{margin-bottom:0}.school.gw img{height:96px}.face{order:4;aspect-ratio:1}.hero .who{order:5;margin:0}
  .weeks{columns:1}
  #stages{grid-template-columns:1fr 1fr}#stages button:nth-child(3){border-left:0}#stages button:nth-child(n+3){border-top:1px solid var(--ink)}#stages button{padding:12px;font-size:17px}
  #panel{grid-template-columns:minmax(0,1fr)}#panel>div{padding:18px 14px}#panel>div+div{border-left:0;border-top:1px solid #bbb}#panel>.src{grid-row:auto;order:3}pre{font-size:12.5px}
@@ -99,3 +90,15 @@ pre{margin:0;overflow-x:auto;font:13px/1.62 "IBM Plex Mono",ui-monospace,Menlo,m
 @media(max-width:620px){nav{gap:4px 16px;font-size:16px}}
 header .name:not(:has(a)){display:none}header:not(:has(.name a)){justify-content:flex-end}
 @media(max-width:620px){header:not(:has(.name a)){justify-content:flex-start}}
+.hero{position:relative;width:min(1180px,100% - 40px);min-height:min(760px,100vh - 84px);margin:0 auto;display:flex;align-items:center}
+.me{position:relative;z-index:1;width:min(500px,44%);pointer-events:none}.me a{pointer-events:auto}
+.face{display:block;width:150px;height:auto;margin-bottom:26px}
+.hero h1{font-size:clamp(56px,7.9vw,104px);line-height:.92;letter-spacing:-.05em;margin:0 0 34px -.05em}
+.post{display:block;padding:17px 0 16px;border-top:1px solid var(--ink);text-decoration:none;line-height:1.35}.post:last-child{border-bottom:1px solid var(--ink)}
+.post img{display:block;width:min(100%,340px);height:auto}.post b{display:block;font-size:34px;line-height:1;letter-spacing:-.03em}.post span{display:block;margin-top:9px}
+.post:hover span{text-decoration:underline;text-underline-offset:.2em}
+.sky{position:absolute;margin:0;display:block;top:0;bottom:0;left:41%;right:calc((min(1180px,100vw - 40px) - 100vw)/2)}
+#globe{display:block;width:100%;height:calc(100% - 34px);cursor:crosshair;touch-action:pan-y}
+.sky figcaption{width:auto;text-align:center;font-size:15px;color:var(--grey);font-variant-numeric:tabular-nums}
+@media(max-width:820px){.hero{display:block;min-height:0;margin-top:14px}.me{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:0 14px;align-items:end}.face{grid-column:2;grid-row:1;width:104px;margin:0 0 20px}.hero h1{grid-column:1;grid-row:1;font-size:clamp(46px,14vw,92px);margin-bottom:20px}.post{grid-column:1/-1}.sky{position:static;margin:14px -20px 0}#globe{height:auto;aspect-ratio:1}}
+@media(max-width:620px){.post span{font-size:16px}}

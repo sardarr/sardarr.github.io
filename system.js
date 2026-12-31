@@ -158,7 +158,9 @@ const pick = i => {
   $('say').textContent = s.say; $('code').innerHTML = paint(s.fn); $('knobl').textContent = s.label;
   k.min = s.min; k.max = s.max; k.value = state[i]; show();
 };
-setTimeout(() => {
+let begun = false;
+const start = () => {
+  if (begun) return; begun = true;
   build(); makeUsers();
   const truth = users.map(u => retrieve(u, C).slice(0, 10).map(k => k.id));
   curve = PROBE.map(p => { let hit = 0, scan = 0; users.forEach((u, i) => { const got = new Set(retrieve(u, p).slice(0, 10).map(k => k.id)); hit += truth[i].filter(k => got.has(k)).length; scan += topK(Array.from({ length: C }, (_, c) => ({ c, score: dot(u, 0, centroids, c) })), p).reduce((s, k) => s + lists[k.c].length, 0); }); return { recall: hit / Q / 10, scan: scan / Q / N }; });
@@ -168,5 +170,8 @@ setTimeout(() => {
   tabs.forEach((t, i) => { t.onclick = () => pick(i); t.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const j = (i + d + 4) % 4; pick(j); tabs[j].focus(); } }; });
   let wait; $('knob').oninput = e => { state[open] = +e.target.value; cancelAnimationFrame(wait); wait = requestAnimationFrame(show); };
   pick(0); $('system').classList.add('ready');
-}, 60);
+};
+// wait for the globe's opening to finish, unless the reader gets here first
+setTimeout(start, 4800);
+new IntersectionObserver(e => { if (e[0].isIntersecting) start(); }, { rootMargin: '-120px' }).observe($('system'));
 }

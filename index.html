@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sardar Hamidian</title>
-<meta name="description" content="Sardar Hamidian teaches machine learning at Carnegie Mellon University and the George Washington University, and builds search and recommendation systems.">
+<meta name="description" content="Sardar Hamidian teaches machine learning at Carnegie Mellon University and works in AI and ML engineering at Comcast.">
 <meta property="og:title" content="Sardar Hamidian">
-<meta property="og:description" content="Sardar Hamidian teaches machine learning at Carnegie Mellon University and the George Washington University, and builds search and recommendation systems.">
+<meta property="og:description" content="Sardar Hamidian teaches machine learning at Carnegie Mellon University and works in AI and ML engineering at Comcast.">
 <meta property="og:image" content="https://sardarr.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M1 26C10 26 11 5 16 5s6 21 15 21' fill='none' stroke='%23111' stroke-width='3'/%3E%3C/svg%3E">
@@ -22,20 +22,22 @@
 </header>
 
 <div class="hero">
-  <img class="face" src="img/sardar.jpg" width="800" height="1000" alt="Sardar Hamidian">
-  <div>
+  <div class="me">
+    <img class="face" src="img/sardar.jpg" width="800" height="1000" alt="Portrait of Sardar Hamidian">
     <h1>Sardar Hamidian</h1>
-    <p class="role">Adjunct Professor of Machine Learning</p>
-    <a class="school" href="#cmu"><img src="img/cmu.svg" width="179" height="16" alt="Carnegie Mellon University"><span>Introduction to Machine Learning</span></a>
-    <a class="school gw" href="#gwu"><img src="img/gw.svg" alt="The George Washington University"><span>Advanced Machine Learning<br>Machine Learning</span></a>
-    <p class="who">I also build these systems. I am a Senior Principal Research Scientist at Comcast, where I take search, recommendation and conversational AI from algorithm to production.</p>
+    <a class="post" href="#cmu"><img src="img/cmu.svg" width="179" height="16" alt="Carnegie Mellon University"><span>Adjunct Professor, teaching Machine Learning and AI</span></a>
+    <a class="post" href="experience.html"><b>Comcast</b><span>Senior Principal, AI and ML Engineering</span></a>
   </div>
+  <figure class="sky">
+    <canvas id="globe" role="img" aria-label="A turning globe of 20,000 points. Lines join the pointer to its 250 nearest points."></canvas>
+    <figcaption id="found">20,000 points settling into place.</figcaption>
+  </figure>
 </div>
 
 <main>
 <section class="full" id="system">
   <h2>From algorithm to production</h2>
-  <p class="lead">A small recommender with 20,000 titles, running in your browser now. Pick a stage to see the algorithm, the code that is running, and what it costs.</p>
+  <p class="lead">My work takes search, recommendation and conversational AI from algorithm to production. Here is a small recommender running in your browser. Pick a stage to see the algorithm, its code, and what it costs.</p>
   <div id="stages" role="tablist" aria-label="Stages">
     <button role="tab" id="s0">Retrieve <small></small></button>
     <button role="tab" id="s1">Rank <small></small></button>
@@ -54,9 +56,10 @@
   <h2>Teaching</h2>
   <div class="body">
     <img class="logo" id="cmu" src="img/cmu.svg" width="179" height="16" alt="Carnegie Mellon University">
-    <h3>11-962 Introduction to Machine Learning</h3>
-    <p class="meta">2026 to present</p>
-    <p>An applied introduction to modern machine learning. It starts with decision trees and nearest neighbors, works through linear models, probability and gradient-based learning, and builds a transformer from scratch. It ends with language models and agents.</p>
+    <h3>Machine Learning and AI</h3>
+    <p class="meta">Adjunct Professor, 2026 to present</p>
+    <p>I teach applied, modern machine learning. The course starts with decision trees and nearest neighbors, works through linear models, probability and gradient-based learning, and builds a transformer from scratch. It ends with language models and agents.</p>
+    <p>What I enjoy most is closing the gap between the textbook and the real world: why a method was designed that way, how to tell whether it is working, and what changes when it meets messy data and real users.</p>
     <ol class="weeks">
       <li>Machine learning fundamentals and decision trees</li>
       <li>K-nearest neighbors</li>
@@ -85,21 +88,6 @@
         <label for="slip">Slip probability <output id="slipo"></output></label><input type="range" id="slip" min="0" max="80" step="5" value="20">
       </figcaption>
     </figure>
-
-    <img class="logo gw" id="gwu" src="img/gw.svg" alt="The George Washington University">
-    <h3>CS 6365 Advanced Machine Learning</h3>
-    <p class="meta">Spring 2026, with Armin Mehrabian</p>
-    <p>A graduate course on graphs, recommendation and search, with lectures that run as notebooks.</p>
-    <dl class="rows">
-      <dt>Weeks 1 to 5</dt><dd>Machine learning with graphs: graph theory, node embeddings, message passing and graph neural networks</dd>
-      <dt>Weeks 6 to 10</dt><dd>Recommendation systems: content-based, collaborative and hybrid models, matrix factorization, deep learning and evaluation</dd>
-      <dt>Weeks 11 to 14</dt><dd>Search and information retrieval: PageRank, BM25, semantic search, personalization and retrieval-augmented generation</dd>
-      <dt>What you need</dt><dd>Introductory machine learning, Python, linear algebra and probability</dd>
-      <dt>Grading</dt><dd>In-class quizzes 40%, homework 30%, group project 30%</dd>
-    </dl>
-    <h3>Machine Learning</h3>
-    <p>A graduate course on the foundations of machine learning and deep learning. I have taught at GW since 2019.</p>
-    <p>What I enjoy most is closing the gap between the textbook and the real world: why a method was designed that way, how to tell whether it is working, and what changes when it meets messy data and real users.</p>
   </div>
 </section>
 
@@ -112,6 +100,7 @@
 </main>
 <footer>The figures use synthetic data and are computed in your browser. Opinions here are mine, not my employers’.</footer>
 <script src="app.js"></script>
+<script src="globe.js"></script>
 <script src="system.js"></script>
 </body>
 </html>
